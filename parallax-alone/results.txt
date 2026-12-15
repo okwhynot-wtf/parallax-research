@@ -1,0 +1,53 @@
+check.py
+Label 0 checked 15 two-port and 12 three-port templates, including 4 halves.
+  01 ['Y', 'Y', 'Y', 'Y', 'WL', 'DL', 'Y', '345R', 'Y', 'Y', 'Y', 'Y', 'Y']
+  23 ['Y', 'Y', '03sL', 'Y', 'Y', 'Y', '03sS', 'Y', 'Y', '345L', 'Y', 'DR', 'TL']
+Label 1 checked 15 two-port and 12 three-port templates, including 4 halves.
+  01 ['Y', 'Y', 'Y', 'Y', 'Y', 'Y', '03sL', 'Y', 'Y', 'WL', 'DL', 'Y', '345R', 'Y', 'Y', '03sR', 'Y']
+  23 ['Y', 'Y', '03sL', 'Y', 'Y', '345L', 'Y', 'DR', 'WR', 'Y', 'Y', 'Y', 'Y', '03sS', 'Y', 'Y', 'TS']
+120 ordered two-step checks per model. Common original set ['01', '02', '03', '05', '10', '12', '14', '20', '21', '23', '25', '30', '32', '34', '41', '43', '45', '50', '52', '54']
+Protected passages available after any two substitutions ['01', '10', '23', '32']
+All local checks passed. The infinite back-and-forth argument is in Alone.md.
+
+corridors.py
+Corridor sizes [584, 564] path counts [196190806422, 87359641609] pairs 17139158536006615612998
+Boundary, port, separation and spanning paths checked. Both 8 and 67 cycles reproduced.
+Corridor checks passed for the restricted 704718614097882075243 recipes.
+240 three-step directed passage tests, all four required orientations present.
+
+example.py
+Verified common ordered route ['Y', 'Y', 'Y', 'Y', 'B1', 'B0', 'Y', 'T0', 'Y', 'Y', 'Y', 'Y', 'Y']
+First fragment at root, second inside [(0, 31, 19)]
+
+reference/verify.py
+Both masks, ports and directions match the canonical archive.
+Opposite-label envelopes are separated, including all base-39 carries.
+Mask 0 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,FG
+Mask 1 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,EG,FG
+510 prefixes match the closed formula through length 8.
+zeros before a single 1 3   eight-point groups 128
+zeros before a single 1 4   eight-point groups 91296
+zeros before a single 1 5   eight-point groups 57230992
+zeros before a single 1 6   eight-point groups 35167697392
+zeros before a single 1 7   eight-point groups 21537545439104
+zeros before a single 1 8   eight-point groups 13182540630704688
+zeros before a single 1 9   eight-point groups 8067878625013034544
+zeros before a single 1 10   eight-point groups 4937558877862706262496
+zeros before a single 1 11   eight-point groups 3021787831280900342623568
+Verified 4 nonzero patterns and 25 tests with bends varying by level.
+Finite checks passed. Infinite claims require the proof in Research.md.
+
+reference/audit.py
+Full depth-two cyclic pieces {2242: 4, 2274: 4}
+Classes by direction triples at their two ends {('013', '135'): 128, ('234', '245'): 32, ('245', '345'): 96}
+Direct edge cuts and outside-vertex tests recovered 128 groups of eight.
+
+reference/decode.py
+Exact coordinates, ordinary and two-address points, 1319 levels each.
+Recovered message 10110 plus 322 field bits and 322 payload bits from each.
+Verified 21 complete 15-bit patterns including off-address choices.
+Mask 0 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,FG
+Mask 1 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,EG,FG
+Example 00001111011100110100010100 class counts [(16, 701674999635405085551701584432992), (32, 8274234133828844624), (64, 91296)]
+Decoded all 62 nonempty headers through five bits from class counts.
+Last-run positions checked on all 128 seven-bit suffixes.

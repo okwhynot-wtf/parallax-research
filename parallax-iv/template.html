@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallax IV · Every point</title>
+<style>
+:root{color-scheme:dark;--bg:#080c12;--panel:#0e141c;--rule:#283442;--ink:#f3f2ed;--faint:#a9b7c7;--gold:#ffc075;--sea:#76e5e3;--mono:Consolas,'Courier New',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}body{font:15px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body{min-height:100vh;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit;border:1px solid #384554;background:none;border-radius:7px;padding:8px 12px;min-height:37px;max-width:100%}
+input,select{background:var(--bg);font:16px var(--mono);min-width:0}
+button{cursor:pointer;font-size:14px;white-space:nowrap;color:#d2dbe6;line-height:1.25}
+button:hover,select:hover{background:#222e39;color:white}
+button[aria-pressed=true]{background:#203940;color:#a3f6ee;border-color:#488782}
+button:disabled{opacity:.4;cursor:auto}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+[hidden]{display:none!important}
+header,nav,.row,.spread,.brand,footer,.tools,.toolbar{display:flex;align-items:center;gap:9px}
+.row,.spread,.tools,.toolbar,footer{flex-wrap:wrap}
+.spread,.toolbar,header,footer{justify-content:space-between}
+header{padding:0 3%;min-height:74px;border-bottom:1px solid var(--rule)}
+.brand{font:27px var(--serif);gap:13px;letter-spacing:-.55px}
+.brand i{border-left:1px solid #44505c;padding-left:14px;color:#c5cdd7;font-size:24px}
+.brand svg{width:36px}
+nav{gap:4px}nav button,.tools button{border-color:transparent}
+nav button{padding:10px 16px}nav button[aria-pressed=true]{background:#202a36;color:white;border-color:#2b3846}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,31vw,505px);flex:1}
+figure{display:flex;flex-direction:column;min-width:0}
+h1,h2,h3{font:normal 27px/1.16 var(--serif);letter-spacing:-.55px}h1{font-size:clamp(33px,2.95vw,52px);letter-spacing:-1px}
+.sub,p{color:var(--faint)}
+.lead{padding:23px 4.1% 6px}
+.lead p{margin-top:9px;max-width:760px;font-size:16px}
+.eyebrow{font:600 11px/1.5 'Segoe UI',system-ui,sans-serif;text-transform:uppercase;letter-spacing:1.75px;color:var(--faint);display:block;margin:0 0 11px}
+.gold,.a{color:var(--gold)}.sea,.b,a{color:var(--sea)}code,.mono{font-family:var(--mono)}
+#space{flex:1;min-height:440px;position:relative;isolation:isolate}
+#art{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#art:active{cursor:grabbing}
+#tip{position:absolute;left:4.2%;bottom:7px;color:var(--faint);font-size:13px;pointer-events:none;text-shadow:0 1px 3px #030609}
+#focusLink{position:absolute;bottom:4px;right:4%;background:#0b111ced}
+.toolbar{margin:9px 4% 15px;padding-top:11px;border-top:1px solid var(--rule);font-size:13px}
+.tools{gap:3px}.tools button{min-height:33px;padding:6px 10px;font-size:13px}
+aside{background:var(--panel);border-left:1px solid var(--rule);padding:clamp(24px,3vw,50px) clamp(20px,2.15vw,36px);display:flex;flex-direction:column;justify-content:center}
+aside p{font-size:15px;margin:9px 0 17px}
+aside h2{font-size:30px}aside .row{gap:7px}
+aside section+section{margin-top:26px;padding-top:23px;border-top:1px solid var(--rule)}
+aside button{padding:8px 11px}
+.primary{background:var(--sea);border-color:var(--sea);font-weight:600;color:#072426}
+.primary:hover{background:#aefff8;color:#0d2020}
+#paths .row button{flex:1}
+#stats{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:10px;font-size:14px;color:var(--faint)}
+#stats span:nth-child(2n){font:17px var(--mono);color:var(--ink)}
+#legend{gap:17px}.key{display:inline-flex;align-items:center;gap:8px}
+.key:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor}
+.small{font-size:13px;color:var(--faint);line-height:1.55}
+#bitrow,#lostbits{display:flex;gap:4px;margin:7px 0 14px;flex-wrap:wrap}
+.bit{font:17px var(--mono);background:#1b2a33;padding:6px 7px;border-radius:4px}
+.bit.a{background:#32271e}
+#addresses{margin-bottom:10px}
+.coordinate{display:flex;gap:8px;align-items:center;margin:6px 0;font:16px var(--mono);color:var(--faint)}
+.coordinate input,.row input{flex:1;font:14px var(--mono);padding:8px;width:0;color:var(--ink)}
+#word{letter-spacing:.1em;font-size:16px}
+#decode section+section,#lost section+section{margin-top:17px;padding-top:16px}
+#decode p,#lost p{font-size:14px;margin-bottom:12px}
+#decoded{margin:7px 0;word-break:break-word}
+#error{color:#ffbc8d;margin-top:9px;font-size:14px}
+#seam{margin:12px 0 0}
+.slider{margin:13px 0 18px}
+.slider input{width:100%;accent-color:var(--sea);padding:0;min-height:22px;margin:2px 0 0;cursor:pointer}
+#report{font:26px var(--serif);color:var(--sea);margin:10px 0}
+strong{color:var(--ink);font-weight:600}
+footer{padding:12px 3%;font-size:12px;border-top:1px solid var(--rule);color:#9eafbf;background:#0b1017}
+dialog{background:#111922;color:var(--ink);padding:0;width:min(880px,96vw);height:90vh;max-height:96vh;border-radius:14px;border:1px solid #344253}
+dialog::backdrop{background:#030609cc;backdrop-filter:blur(5px)}
+dialog .spread{background:#111922;position:sticky;top:0;border-bottom:1px solid #35404e;padding:14px 5%}
+article{padding:28px 6% 52px;line-height:1.65;font-size:16px}article h1{font-size:37px}article h2{font-size:27px;margin:33px 0 10px;color:var(--gold)}
+article h3{font-size:21px;margin:24px 0 10px}
+article p,article li{color:#d1d8df;margin-top:12px}
+article pre,article blockquote{background:#0a1017;border-left:2px solid var(--sea);margin:20px 0;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+article blockquote p{margin:0}
+table{border-collapse:collapse;margin:18px 0;width:100%;font-size:14px}
+td,th{padding:6px;text-align:left;border:1px solid #333f4e}
+@media(max-width:1080px){.brand i{display:none}nav button{padding:9px 10px}#tip{font-size:12px}.lead p{font-size:14px}.tools{gap:1px}.tools button{padding:6px 8px}aside{padding:21px}aside h2{font-size:26px}}
+@media(max-width:840px){
+ header{padding:11px 4%;flex-wrap:wrap}nav{order:3;width:100%}nav button{flex:1;padding:8px 6px}
+ .brand{font-size:23px;gap:9px}.brand svg{width:28px}
+ main{grid-template-columns:1fr}
+ #space{min-height:clamp(330px,78vw,530px)}
+ aside{border-left:0;border-top:1px solid var(--rule);padding:23px 5% 31px}
+ .lead{padding:15px 4% 0}.lead p{font-size:14px;margin-top:6px}
+ .toolbar{padding:9px 0 0;gap:9px;margin:8px 4%}
+ h1{font-size:29px}footer{font-size:12px}
+ article{padding:15px 5% 36px;font-size:15px}table{font-size:12px}
+ #tip{display:none}.tools button{padding:6px 7px}
+ #focusLink{font-size:13px;bottom:0;right:3%}
+ aside section+section{margin-top:18px;padding-top:17px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" stroke-width="1.55" fill="none" stroke-linejoin="round"><path stroke="#ffbf75" d="M20 2 3 30 37 30Z M20 2V21L3 30 M20 21 37 30"/><path stroke="#78dce5" d="M20 38 3 10 37 10Z M20 38V19L3 10 M20 19 37 10"/></svg>Parallax IV<i>Every point</i></div>
+<nav aria-label="Experiments"><button data-tab="paths">The link</button><button data-tab="decode">Read a point</button><button data-tab="lost">Lost depth</button></nav>
+<button id="notes">Research notes ↗</button>
+</header>
+<main>
+<figure>
+<div class="lead"><h1 id="title"></h1><p id="desc"></p></div>
+<div id="space">
+<canvas id="art" aria-label="Two linked components in three dimensions. Drag to rotate. Use Read a point to sample exact points."></canvas>
+<div id="tip">Drag to rotate · Scroll to zoom</div>
+<button id="focusLink">Enter the link ↗</button>
+</div>
+<div class="toolbar">
+<div id="legend" class="row"><span class="key gold">All zeros</span><span class="key sea">All ones</span></div>
+<div class="tools"><button id="spin">Rotate</button><button data-axis="X">X</button><button data-axis="Y">Y</button><button data-axis="Z">Z</button><button id="home">Reset</button><button id="save">Save PNG</button></div>
+</div>
+</figure>
+<aside>
+<div id="paths">
+<section>
+<span class="eyebrow">01 &nbsp; / &nbsp; The two components shown</span>
+<h2>Linked without touching</h2>
+<p>Each colour traces a connected fractal. Pick any other two components from this infinite family and they too contain a pair of linked loops.</p>
+<div class="row"><button data-pair="both">Both</button><button data-pair="0" class="gold">Gold</button><button data-pair="1" class="sea">Aqua</button></div>
+<p class="small" id="axisInfo">Try the X, Y and Z views. Switch colours to compare the projected masses along each axis.</p>
+</section>
+<section>
+<span class="eyebrow">02 &nbsp; / &nbsp; A closer look</span>
+<div class="row"><button data-detail="all">Whole</button><button data-detail="near">Close up</button><button data-detail="rings">Loops</button></div>
+<p id="explainer"></p>
+<div class="row" id="detailOptions" hidden><button id="refine">Refine routes</button><button id="disk">Show disk</button></div>
+</section>
+<section>
+<div id="stats"><span>Cells per component at level one</span><span>3,396</span><span>Scale per step</span><span>1 / 91</span><span>Absolute linking number</span><span>1</span></div>
+</section>
+</div>
+<div id="decode" hidden>
+<section>
+<span class="eyebrow">01 &nbsp; / &nbsp; Sample a component</span>
+<form id="generate" class="row"><input id="word" aria-label="Repeated binary word" value="01011" maxlength="24" required pattern="[01]+" autocomplete="off" inputmode="numeric"><button>Repeat</button></form>
+<p>Click the shape to sample a nearby point, or choose a point on a face where two cells meet.</p>
+<div class="row"><button id="sample">New point</button><button id="boundary">Shared face</button><button id="example">Centre</button></div>
+</section>
+<section>
+<span class="eyebrow">02 &nbsp; / &nbsp; Recover from coordinates alone</span>
+<form id="addresses">
+<label class="coordinate">x <input required id="x" autocomplete="off"></label>
+<label class="coordinate">y <input required id="y" autocomplete="off"></label>
+<label class="coordinate">z <input required id="z" autocomplete="off"></label>
+<div class="row"><button class="primary">Decode point</button><button type="button" id="copy">Copy XYZ</button></div>
+</form>
+<div class="small">Exact fractions in the unit cube. Paste three comma-separated fractions into x, or edit fields individually.</div>
+<div id="error" role="alert"></div>
+</section>
+<section>
+<span class="eyebrow">03 &nbsp; / &nbsp; Result from the three fractions</span>
+<div id="bitrow"></div>
+<div id="decoded"></div>
+<div class="small" id="seam"></div>
+</section>
+</div>
+<div id="lost" hidden>
+<section>
+<span class="eyebrow">01 &nbsp; / &nbsp; The forgotten zoom</span>
+<h2>Can the point find its way back?</h2>
+<p>In this subfamily the fraction of ones determines the original sequence. Hide the first few thousand levels, then read a point in the remaining view.</p>
+<div class="row"><button id="mystery">Another example</button><button id="erase">Change depth</button></div>
+</section>
+<section>
+<span class="eyebrow">02 &nbsp; / &nbsp; What the point reveals</span>
+<div id="lostbits"></div>
+<div class="slider"><div class="spread"><label for="length">Digits observed</label><span id="lengthVal" class="mono"></span></div><input type="range" min="1" max="512" value="24" id="length"></div>
+<div class="small" id="range"></div>
+<div id="report"></div>
+<p id="recovered"></p>
+<div class="row"><button id="longer" class="primary">Read 512 digits</button><button id="reveal">Reveal depth</button></div>
+<p class="small" id="truth" hidden></p>
+</section>
+<section class="small">For a finite test we allow reduced denominators up to 16. With infinitely many digits the argument works for every real slope from 0 to 1.</section>
+</div>
+</aside>
+</main>
+<footer><span id="caption"></span><span>Parallax IV &nbsp; / &nbsp; 15 December 2026 &nbsp; / &nbsp; Research draft</span></footer>
+<dialog id="proof"><div class="spread"><h2>Research notes</h2><button id="close">Close &nbsp; ×</button></div><article>__PROOF__</article></dialog>
+<script>
+'use strict';
+const DATA=__DATA__;
+__SCRIPT__
+</script>
+</body>
+</html>

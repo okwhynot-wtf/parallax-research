@@ -1,0 +1,33 @@
+Parallax 2  /  The boundary of memory
+15 December 2026
+
+Start with output/pdf/Boundary.pdf. Pages 1 to 3 summarise the proposed
+result, the crossing calculation and the ten-junction false positive.
+Page 16 explains why the points that carry most of the mass can be
+topologically exceptional. Boundary.md is the editable source.
+
+Memory-Prism.pdf is the preceding paper on the undamaged fractal.
+The earlier files in the original project have not been modified.
+
+To reproduce the mathematical checks, use Python with NumPy and NetworkX.
+Run in this directory with assertions enabled.
+
+    python verify.py
+    python cuts.py
+    python threshold.py
+    python forgery.py
+
+Verification output is in results.txt. The diagram and graph data are in
+Lookalike.png, Crossings.png and crossings.csv. In the CSV, new_single_cuts
+counts new essential contacts at that level for the x-port pair. The other
+data columns show cumulative probabilities of avoiding those losses.
+
+Optional commands to generate illustrations and the reading copy
+
+    python figures.py
+    python paper.py
+
+These require ReportLab and Windows fonts. Figure export uses pdftoppm
+from Poppler. The build replaces the corresponding generated files.
+The scripts check finite calculations. The arguments for the infinite
+survivor and the reduction after damage need independent review.

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallax III · The infinite point</title>
+<style>
+:root{color-scheme:dark;--bg:#090c12;--panel:#0f141c;--rule:#28303b;--ink:#f4f1e9;--muted:#a7b4c5;--gold:#ffbf75;--sea:#7fe4df;--mono:Consolas,'Courier New',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}body{font:15px/1.48 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body{min-height:100vh;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit;border:1px solid #36404e;background:none;border-radius:7px;padding:8px 13px;min-height:37px}
+input,select{background:var(--bg);font:16px var(--mono);min-width:0}
+button{cursor:pointer;font-size:14px;white-space:nowrap;color:#ced7e1;line-height:1.25}
+button:hover,select:hover{background:#222e39;color:white}
+button[aria-pressed=true]{background:#263b42;color:#a3f6ee;border-color:#488782}
+button:disabled{opacity:.35;cursor:auto}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+[hidden]{display:none!important}
+header,nav,.flex,.spread,.brand,footer,.legend,.boxhead,.tools,.toolbar{display:flex;align-items:center;gap:10px}
+.flex,.spread,.tools,.toolbar{flex-wrap:wrap}
+.spread,.toolbar,header,footer,.boxhead{justify-content:space-between}
+header{padding:0 3.1%;min-height:72px;border-bottom:1px solid var(--rule)}
+.brand{font:26px var(--serif);gap:13px;letter-spacing:-.65px}
+.brand i{border-left:1px solid #44505c;padding-left:14px;color:#c5cdd7;font-size:23px}
+.brand svg{width:34px}
+nav{gap:4px}nav button,.tools button{border-color:transparent}
+nav button{padding:10px 16px}nav button[aria-pressed=true]{background:#202a36;color:white;border-color:#2b3846}
+main{display:flex;flex-direction:column;flex:1}
+h1,h2,h3{font:normal 26px/1.15 var(--serif);letter-spacing:-.5px}h1{font-size:clamp(30px,2.65vw,48px);letter-spacing:-1px}
+.sub,p{color:var(--muted)}.intro{padding:22px 3.2% 12px;min-height:104px;gap:16px}
+.intro p{max-width:830px;margin-top:7px;font-size:15px}
+.eyebrow,label small,.sup{font:600 11px/1.4 'Segoe UI',system-ui,sans-serif;text-transform:uppercase;letter-spacing:1.75px;color:var(--muted)}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:6px 3.2% 0;flex:1}
+figure{display:flex;flex-direction:column;min-width:0;position:relative}
+figure+figure:before{content:'';position:absolute;top:0;bottom:0;left:0;border-left:1px solid var(--rule);z-index:1;pointer-events:none}
+.boxhead{padding:0 4%;min-height:36px;gap:4px}
+.boxhead span:first-child{font:23px var(--serif);letter-spacing:-.35px}
+.gold,#aTitle{color:var(--gold)}.sea,#bTitle,a{color:var(--sea)}
+code,.mono,.metric{font-family:var(--mono)}
+.metric{color:#b6c3d1;font-size:14px;letter-spacing:.03em}
+.art{flex:1;min-height:clamp(275px,calc(100vh - 558px),880px);position:relative}
+canvas.scene{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab;inset:0}canvas.scene:active{cursor:grabbing}
+figcaption{text-align:center;color:var(--muted);font-size:13px;padding:4px 4%}
+.toolbar{padding:7px 3.2% 13px;color:var(--muted);font-size:13px}
+.tools{gap:3px}.tools button{font-size:13px;min-height:32px;padding:6px 10px}
+.legend{gap:18px;flex-wrap:wrap}.legend span:before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#fff;box-shadow:0 0 0 2px #0c1016,0 0 0 3px #d8dade}
+.legend span+span:before{background:var(--sea);border-radius:0;transform:rotate(45deg);box-shadow:0 0 0 2px #0c1016,0 0 0 3px var(--sea)}
+.controls{border-top:1px solid var(--rule);background:var(--panel);padding:20px 3.2%;display:grid;grid-template-columns:1fr 1fr;gap:5%;min-height:212px}
+.controls>div{min-width:0;position:relative}
+.controls h2{margin-bottom:10px}
+.controls p{font-size:14px;line-height:1.55;max-width:690px}
+.controls p+p{margin-top:8px}
+.controls .flex{gap:7px}
+.controls .eyebrow{margin-bottom:11px;display:block}
+.primary{background:var(--sea);border-color:var(--sea);font-weight:600;color:#0b2023}
+.primary:hover{background:#abfff8;color:#0d2020}
+.digits{font:20px/1.35 var(--mono);letter-spacing:.15em;white-space:nowrap}
+#rail{display:block;width:100%;height:62px;touch-action:none;cursor:crosshair;margin:3px 0 4px}
+.data{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 17px;margin:0 0 11px;font-size:14px}
+.data span:nth-child(3n+1){color:var(--muted)}
+.data .mono{font-size:14px}
+#sample,#goal{width:9em;letter-spacing:.08em}
+#catalogue input{width:10.4em}
+#family select{font-family:inherit;font-size:14px}
+#family{gap:8px;display:flex;flex-direction:column;align-items:stretch}
+.hint{color:var(--muted);font-size:13px;margin:7px 0 0}
+#progress{display:flex;align-items:center;gap:5px;font:20px var(--mono);margin:4px 0 10px}
+#progress b{color:var(--sea);font-weight:400;border-bottom:2px solid var(--sea)}
+#progress span{border-bottom:2px solid transparent}
+#progress span,#progress b{display:inline-flex;justify-content:center;min-width:16px;padding-bottom:4px}
+#depth{font:clamp(17px,1.65vw,28px) var(--mono);letter-spacing:-.03em;overflow-wrap:anywhere}
+strong{color:var(--ink);font-weight:600}.inline{display:inline-flex;align-items:center;gap:8px}
+#moves{margin-top:10px}
+#zoom .eyebrow{margin-bottom:5px}
+#zoom .spread{gap:8px}
+#result{margin-top:8px}
+#layers{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+#dimension{font:32px var(--serif);color:var(--sea)}
+#zoom #targetBar{margin:10px 0}
+#targetBar select{padding:7px 8px}
+footer{padding:10px 3.2%;font-size:12px;border-top:1px solid var(--rule);color:#95a3b5;min-height:42px;flex-wrap:wrap;background:var(--panel)}
+dialog{background:#111922;color:var(--ink);padding:0;width:min(870px,96vw);height:90vh;max-height:96vh;border-radius:14px;border:1px solid #344253}
+dialog::backdrop{background:#030609cc;backdrop-filter:blur(5px)}
+dialog .spread{background:#111922;position:sticky;top:0;border-bottom:1px solid #35404e;padding:14px 5%}
+article{padding:28px 6% 52px;line-height:1.65;font-size:16px}article h1{font-size:37px}article h2{font-size:27px;margin:34px 0 10px;color:var(--gold)}
+article h3{font-size:21px;margin:24px 0 10px}
+article p,article li{color:#d1d8df;margin-top:12px}
+article pre,article blockquote{background:#0a1017;border-left:2px solid var(--sea);margin:20px 0;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+article blockquote p{margin:0}
+table{border-collapse:collapse;margin:18px 0;width:100%;font-size:14px}
+td,th{padding:6px;text-align:left;border:1px solid #333f4e}
+@media(max-width:1100px){
+ .brand i{display:none}.controls{gap:3%}.controls .flex{gap:5px}.controls button{padding:8px 9px}
+ .digits{letter-spacing:.08em;font-size:18px}.intro p{max-width:645px}.legend{gap:12px}
+ #progress{gap:2px}.data{gap:5px 10px}.data .mono{font-size:13px}
+ .boxhead .metric{font-size:12px}.boxhead span:first-child{font-size:21px}
+}
+@media(max-width:840px){
+ header{padding:12px 4%;flex-wrap:wrap}nav{order:3;width:100%}nav button{flex:1;padding:8px 6px}
+ .brand{font-size:23px;gap:9px}.brand svg{width:28px}
+ .controls{grid-template-columns:1fr;gap:22px;padding:18px 5% 30px}
+ .intro{padding:16px 4% 9px;gap:11px}.intro p{font-size:14px;margin-top:6px}
+ #family{flex-direction:row;flex-wrap:wrap;gap:5px}#family select{font-size:13px}
+ .art{min-height:clamp(205px,44vw,340px)}.stage{margin:0 1%}
+ .toolbar{padding:12px 4%;gap:10px}.tools button{padding:6px 8px}
+ .boxhead{display:block;text-align:center}.boxhead span{display:block}.boxhead .metric{margin-top:4px}
+ .boxhead span:first-child{font-size:20px}figcaption{font-size:12px}
+ .data{grid-template-columns:1fr auto;gap:4px}.data span:nth-child(3n+1){display:none}
+ .digits{font-size:17px;letter-spacing:.06em}h1{font-size:29px}
+ .legend,footer{font-size:12px}.legend{gap:14px}article{padding:15px 5% 36px;font-size:15px}table{font-size:12px}
+}
+@media(max-width:480px){
+ .toolbar{gap:6px}.tools{gap:0}.tools button{font-size:12px;padding:6px 7px}.boxhead span:first-child{font-size:18px}
+ .art{min-height:48vw}#progress span,#progress b{min-width:14px;font-size:17px}
+ .intro p{font-size:13px}.controls button{font-size:13px}.controls h2{font-size:23px}
+ .digits{font-size:16px}.data .mono{font-size:12px}#catalogue input{width:9em}
+ #goal{width:7em}.legend{padding-left:4px}#hint{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" stroke-width="1.35" fill="none" stroke-linejoin="round"><path stroke="#ffbf71" d="M20 2 3 30 37 30Z M20 2V21L3 30 M20 21 37 30"/><path stroke="#78dce5" d="M20 38 3 10 37 10Z M20 38V19L3 10 M20 19 37 10"/></svg>Parallax III<i>The infinite point</i></div>
+<nav aria-label="Experiments"><button data-tab="catalogue">One point</button><button data-tab="zoom">Deep zoom</button><button data-tab="owners">Shared points</button></nav>
+<button id="notes">Research notes ↗</button>
+</header>
+<main>
+<section class="intro spread">
+<div><h1 id="title"></h1><p id="desc"></p></div>
+<button id="enter" class="primary">Explore a universal dust &nbsp; →</button>
+<div id="family" hidden>
+<select id="branch" aria-label="Which family"><option value="2345">Same diffraction · 4 rules</option><option value="24">Same diffraction + shadows · 2 rules</option></select>
+<select id="focus" aria-label="Zoom centre"><option value="P">Zoom at P · shared point</option><option value="Q">Zoom at Q · each diagonal hit</option></select>
+</div>
+</section>
+<section class="stage">
+<figure><div class="boxhead"><span id="aTitle">Thread</span><span class="metric" id="aMetric"></span></div>
+<div class="art"><canvas id="left" class="scene" aria-label="Thread, drag to rotate both objects"></canvas></div>
+<figcaption id="aCaption"></figcaption></figure>
+<figure><div class="boxhead"><span id="bTitle"></span><span class="metric" id="bMetric"></span></div>
+<div class="art"><canvas id="right" class="scene" aria-label="Selected fractal, drag to rotate both objects"></canvas></div>
+<figcaption id="bCaption"></figcaption></figure>
+</section>
+<div class="toolbar">
+<div class="legend" id="legend"><span id="pLabel">P &nbsp; Shared point</span><span id="qLabel">Q &nbsp; Diagonal hit</span></div>
+<span id="hint">Drag to rotate · Scroll to enlarge</span>
+<div class="tools">
+<button id="guide">Markers</button><button id="spin">Rotate</button><button data-axis="X">X</button><button data-axis="Y">Y</button><button data-axis="Z">Z</button><button id="home">Reset view</button><button id="save">Save PNG</button>
+</div>
+</div>
+<section id="catalogue" class="controls">
+<div>
+<div class="spread"><span class="eyebrow">Thread at x = y = 2/7</span><span class="eyebrow">Choose a point below</span></div>
+<canvas id="rail" aria-label="Click a point of the Cantor section. The input below also accepts its repeating digits."></canvas>
+<form class="flex" id="address"><label for="sample">z = 0.</label><input id="sample" aria-label="Repeating base eight digits of z" autocomplete="off" maxlength="12" value="1" inputmode="numeric" required pattern="[1235]+"><span class="sub">…₈</span><button>Repeat</button><button type="button" id="random">Shuffle</button></form>
+<div class="hint">Repeat any block of 1, 2, 3 and 5 in base eight.</div>
+</div>
+<div>
+<span class="eyebrow">From one height to a complete shape</span>
+<div class="data"><span>Height z</span><span id="heightWord" class="digits gold"></span><span id="heightVal" class="mono"></span>
+<span>Diagonal t</span><span id="hitWord" class="digits sea"></span><span id="hitVal" class="mono"></span></div>
+<p>Several shapes can pass through P. Choose the one whose diagonal hit Q lies farthest from the origin. Every height digit then gives one rule. <strong>1 → 4, &nbsp;2 → 2, &nbsp;3 → 5, &nbsp;5 → 3.</strong></p>
+</div>
+</section>
+<section id="zoom" class="controls" hidden>
+<div>
+<div class="spread"><span class="eyebrow">Grid zoom · depth</span><span id="depth" class="mono"></span></div>
+<div id="progress" aria-label="Upcoming construction rules"></div>
+<p id="atPoint"></p>
+<div class="flex" id="moves"><button id="start">Origin</button><button id="back" aria-label="Zoom out one level">÷ 8</button><button id="next" class="primary">Zoom × 8</button><button id="auto">Play</button><button id="reveal" hidden>First difference</button></div>
+</div>
+<div>
+<div class="spread"><span class="eyebrow">Find a shape inside this dust</span><div class="flex"><button id="thread">Find Thread</button><button id="dust">Find Dust</button></div></div>
+<form id="targetBar" class="flex">
+<label for="goal">Repeat</label><input id="goal" required maxlength="32" autocomplete="off" inputmode="numeric" value="2" aria-label="Target repeating rules">
+<label for="precision">Match</label><select id="precision" aria-label="Matching levels"></select><button class="primary">Jump</button>
+</form>
+<p id="result" aria-live="polite"></p>
+</div>
+</section>
+<section id="owners" class="controls" hidden>
+<div>
+<span class="eyebrow">Inspect a set of points</span>
+<div id="layers"><button data-layer="p">40 private</button><button data-layer="s">64 private</button><button data-layer="c">6 common</button><button data-layer="u">286 combined</button></div>
+<p id="layerInfo"></p>
+</div>
+<div>
+<div class="spread"><span class="eyebrow">Hausdorff dimension</span><span id="dimension"></span></div>
+<p id="layerText"></p>
+</div>
+</section>
+</main>
+<footer><span id="resolution"></span><span>Parallax III &nbsp; / &nbsp; 15 December 2026 &nbsp; / &nbsp; Research draft</span></footer>
+<dialog id="proof"><div class="spread"><h2>Research notes</h2><button id="close">Close &nbsp; ×</button></div><article>__PROOF__</article></dialog>
+<script>
+'use strict';
+const DATA=__DATA__;
+__SCRIPT__
+</script>
+</body>
+</html>

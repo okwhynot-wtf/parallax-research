@@ -1,0 +1,51 @@
+Reproduction run with Python 3.14.0
+
+> python prism.py
+Messages of eight bits are used here only as a finite example.
+Message 10110100
+Label prefix 10101011010110111110101101111101111111010110111110111111101111111101011011111011111110111111110111111111110101101111101111111011111111011111111111011111111111101011011111011111110111111110111111111110111111111111011111111111111
+From a tiny guaranteed box 10110100
+Class sizes [18, 34, 258, 1026, 2050, 16386, 32770, 131074]
+
+> python verify.py
+19 added anchors, triangular prism with 6 junctions. 688 cells per mask.
+Equal plane histograms and all 473344 ordered displacement counts per colour.
+Distinct displacement vectors 120747 component dimension 1.7834526804908377
+Mask 0 711 contacts, rank 24. 8 rings, 4 prisms and 28 port cores checked.
+Mask 1 711 contacts, rank 24. 8 rings, 4 prisms and 28 port cores checked.
+Fixed link. x=19 square pierced at (19,21,14), opposite crossing outside.
+All ordinary seed families and prism formulae checked through 100 consecutive ones.
+Read all 254 nonempty messages through 7 bits from the computed prism sizes.
+Coordinate decoder read 10110100 from rational bounds spanning 228 levels.
+All 1422 two-address contacts passed a 16-digit interval decode.
+PASS. The infinite interpretation is proved separately in Memory-Prism.md.
+
+> python audit.py
+Next bit 0 directly built 13072 cells. Inherited block 2932 vertices, class sizes {2: 38, 10: 1}
+Next bit 0 successive populations before reading another 1
+[10, 18, 34, 66, 130, 258, 514, 1026, 2050, 4098, 8194, 16386, 32770, 65538]
+Next bit 1 directly built 13072 cells. Inherited block 3139 vertices, class sizes {2: 46, 8: 1}
+Next bit 1 successive populations before reading another 1
+[8, 12, 20, 36, 68, 132, 260, 516, 1028, 2052, 4100, 8196, 16388, 32772]
+Direct lattice and independent edge-cut checks passed.
+
+> python capacity.py
+Finite patch-signature simulations passed for 224 packet examples and 32 basic examples.
+q = 0   dimension 1.78345268
+q = 1   dimension 1.87805286
+q = 4   dimension 1.934812968
+q = 16   dimension 1.961523607
+q = 64   dimension 1.969742265
+q = 256   dimension 1.971916852
+Supremum 1.97265304
+
+> render.clouds() and render.network()
+Equal two-level mass on plane 0 occupied bins 108241
+Equal two-level mass on plane 1 occupied bins 127449
+Equal two-level mass on plane 2 occupied bins 128164
+Reduced graph r = 0 : 10 junctions. Planar cubic and 3-connected.
+Reduced graph r = 1 : 18 junctions. Planar cubic and 3-connected.
+Reduced graph r = 2 : 34 junctions. Planar cubic and 3-connected.
+Reduced graph r = 3 : 66 junctions. Planar cubic and 3-connected.
+
+Movie decoded. 576 frames, 1600 x 1000, 24 fps, 24 seconds.

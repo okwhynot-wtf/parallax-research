@@ -1,0 +1,35 @@
+verify.py
+Both masks, ports and directions match the canonical archive.
+Opposite-label envelopes are separated, including all base-39 carries.
+Mask 0 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,FG
+Mask 1 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,EG,FG
+510 prefixes match the closed formula through length 8.
+zeros before a single 1 3   eight-point groups 128
+zeros before a single 1 4   eight-point groups 91296
+zeros before a single 1 5   eight-point groups 57230992
+zeros before a single 1 6   eight-point groups 35167697392
+zeros before a single 1 7   eight-point groups 21537545439104
+zeros before a single 1 8   eight-point groups 13182540630704688
+zeros before a single 1 9   eight-point groups 8067878625013034544
+zeros before a single 1 10   eight-point groups 4937558877862706262496
+zeros before a single 1 11   eight-point groups 3021787831280900342623568
+Verified 4 nonzero patterns and 25 tests with bends varying by level.
+Finite checks passed. Infinite claims require the proof in Research.md.
+
+audit.py
+Full depth-two cyclic pieces {2242: 4, 2274: 4}
+Classes by direction triples at their two ends {('013', '135'): 128, ('234', '245'): 32, ('245', '345'): 96}
+Direct edge cuts and outside-vertex tests recovered 128 groups of eight.
+
+decode.py
+Exact coordinates, ordinary and two-address points, 1319 levels each.
+Recovered message 10110 plus 322 field bits and 322 payload bits from each.
+Verified 21 complete 15-bit patterns including off-address choices.
+Mask 0 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,FG
+Mask 1 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,EG,FG
+Example 00001111011100110100010100 class counts [(16, 701674999635405085551701584432992), (32, 8274234133828844624), (64, 91296)]
+Decoded all 62 nonempty headers through five bits from class counts.
+Last-run positions checked on all 128 seven-bit suffixes.
+
+figure.py
+Four planar cubic graphs verified, including the triangular prism reduction.

@@ -1,0 +1,27 @@
+Python 3.14.0, NetworkX 3.6.1
+
+python review.py
+Mask 0 envelope 685 local choices 489223618560000
+Mask 1 envelope 683 local choices 244611809280000
+Fixed attachment ('3/26', '17/39', '8/19') port routes [124, 42, 15]
+Transitions 0 pre-flow 964 canonical 190 all options 350
+Transitions 1 pre-flow 1124 canonical 190 all options 350
+Renewal SCC [49] 1 internal transitions [(1, 49, 49, (19, 38, 16), True)]
+Renewal SCC [203] 1 internal transitions [(1, 203, 203, (19, 34, 16), True)]
+Renewal SCC [49] 1 internal transitions [(1, 49, 49, (19, 38, 16), True)]
+Renewal SCC [153, 193, 203] 9 internal transitions [(1, 153, 153, (19, 34, 16), True), (1, 153, 193, (19, 34, 16), True), (1, 153, 203, (19, 34, 16), True), (1, 193, 153, (19, 34, 16), True), (1, 193, 193, (19, 34, 16), True), (1, 193, 203, (19, 34, 16), True), (1, 203, 153, (19, 34, 16), True), (1, 203, 193, (19, 34, 16), True), (1, 203, 203, (19, 34, 16), True)]
+PASS. Every recurrent renewal component uses only 1.
+
+
+python shadows.py
+144 variables. Rank mod 2: 128 free: 16 parity candidates after leaf exclusivity: 480
+Exactly matching axial multiplicities: 480 histogram by moved leaves: {0: 1, 4: 2, 8: 13, 12: 24, 16: 59, 20: 94, 24: 107, 28: 120, 32: 60}
+Matching full displacements also: 1 changes: [[]]
+
+
+python bends.py
+Fixed attachment ('3/26', '17/39', '8/19') port routes [124, 42, 15]
+Candidate bends 15
+PASS. 15 independent switches, 32768 local patterns per shared anchor, 612 positions per label.
+Envelopes [672, 672] all-on projection and displacement tests passed.
+

@@ -1,0 +1,35 @@
+PARALLAX 2  /  MEMORY PRISM
+15 December 2026
+
+Start with Memory-Prism.mp4. The silent 24-second film compares two
+second-level constructions and ends with a drawing of the junctions
+that record the first bit in the basic code.
+
+Read output/pdf/Memory-Prism.pdf for the illustrated research draft.
+Pages 3 to 5 describe the result and the code. The argument about
+local topology is on page 13 and the deletion experiment on page 16.
+Memory-Prism.md is the editable text, with relative links to the
+figures and scripts.
+
+To reproduce the checks, use Python with assertions enabled and
+NetworkX. Open a terminal in this folder and run these commands.
+
+    python prism.py
+    python verify.py
+    python audit.py
+    python capacity.py
+
+The results of a run are included in results.txt. The checks verify
+finite calculations. The passage to infinite spaces is a mathematical
+argument and remains open to independent scrutiny.
+
+Optional rendering commands
+
+    python render.py
+    python render.py --movie
+    python paper.py
+
+The visuals use NumPy, Pillow, OpenCV, Numba, NetworkX, imageio-ffmpeg
+and Windows fonts. The PDF builder uses ReportLab with Windows fonts.
+Regenerating the images or movie replaces those files in this folder.
+The PDF builder reads the particular paragraph structure of this draft.

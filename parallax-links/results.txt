@@ -1,0 +1,28 @@
+routes.py
+Corridor sizes [584, 564] path counts [196190806422, 87359641609] pairs 17139158536006615612998
+Boundary, port, separation and spanning paths checked. Both 8 and 67 cycles reproduced.
+No extra contacts 827709793791258711012
+No extra contacts and original final step of first path 462037774987861154238
+No extra contacts and original final step of second path 704718614097882075243
+Nine-cycle side 0 extra edge ((20, 16, 18), (20, 16, 19)) new ring length 14, meets old loop at {(19, 19, 16)}
+Nine-cycle side 1 extra edge ((20, 16, 33), (20, 16, 34)) new ring length 14, meets old loop at {(19, 19, 31)}
+
+linking.py
+fixed {'cycle_dimensions': [8, 8], 'nonzeros': 4, 'rank': 4}
+compact {'cycle_dimensions': [8, 8], 'nonzeros': 4, 'rank': 4}
+envelope {'cycle_dimensions': [7118, 7118], 'nonzeros': 4, 'rank': 4}
+bend-fixed {'cycle_dimensions': [8, 8], 'nonzeros': 4, 'rank': 4}
+bend-envelope {'cycle_dimensions': [68, 68], 'nonzeros': 4, 'rank': 4}
+
+address.py
+Bridge (16, 16, 19) (17, 16, 19) separates the sets of ports ['0134', '25']
+After removing each linked ring on side 0 [[3], [3], [3], [3]]
+After removing each linked ring on side 1 [[1, 2], [3], [3], [3]]
+Mask 0 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,FG
+Mask 1 has 8 disjoint rings, 20 protected straight vertices, 22 core checks, initial seeds AD,EF,EG,FG
+Six-point marker bounds 9160 13152
+Original markers, by bits two and three {'00': [0, 568, 128], '01': [0, 22064, 128], '10': [0, 568, 128], '11': [28, 22232, 128]}
+Last-position tests with all initial digits 510
+
+separation.py
+Schematic rendered.

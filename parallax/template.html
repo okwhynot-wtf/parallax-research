@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax — Thread and Dust</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--fg:#f6f4ed;--muted:#a6afb9;--line:#2c323b;--gold:#ffc477;--ice:#78dddf;--bg:#0a0d13;--mono:Consolas,"Courier New",monospace}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#b2bcc8;background:none;padding:8px 13px;border-radius:6px;transition:background .15s,color .15s;white-space:nowrap;font-size:14px}
+button:hover{background:#202731;color:white}
+button[aria-pressed=true]{background:#303744;color:white}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+header,footer,.row,nav,.set,.tools,.brand,.copy,.group{display:flex;align-items:center}
+header{justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:15px 3.3vw;min-height:76px}
+.brand{font:30px Georgia,serif;letter-spacing:-1px;gap:11px}
+.brand svg{width:37px;height:37px;stroke-width:1.3}
+nav{gap:4px}
+nav button{font-weight:500;padding:8px 17px}
+.tools{gap:8px}
+.tools button{padding:8px 10px}
+#notes{border:1px solid #404650;color:#eee}
+#work{display:flex;flex-direction:column;min-height:100svh}
+#scene{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:370px}
+.pane{position:relative;min-width:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#121822,#090c12 77%)}
+.pane+.pane,#program{border-left:1px solid var(--line)}
+.info{position:absolute;z-index:2;pointer-events:none;top:clamp(17px,3.1vh,41px);left:6.6%;right:5%}
+.kicker,.tag,.index{font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.6px}
+.kicker,.tag{color:var(--accent)}#paneA{--accent:var(--gold)}#paneB{--accent:var(--ice)}
+h1,h2,h3,p{margin:0}
+h2{font:normal clamp(33px,3.3vw,59px)/1.2 Georgia,serif;letter-spacing:-1.3px}
+.copy{gap:19px;flex-wrap:wrap}
+.copy p{color:var(--muted);font-size:14px;padding-top:5px}
+canvas{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none;outline:none}
+canvas:active{cursor:grabbing}
+.tag{position:absolute;bottom:3.4%;left:6.6%;letter-spacing:1px;font-size:11px;pointer-events:none}
+footer{border-top:1px solid var(--line);gap:15px;justify-content:space-between;flex-wrap:wrap;padding:14px 3.3vw}
+.row{gap:12px}
+.set{gap:2px;border:1px solid var(--line);border-radius:9px;padding:3px;background:#10151d}
+.set button{min-width:35px;padding:6px 10px;font-size:13px}
+.index{font-size:11px;color:var(--muted);letter-spacing:1px}
+#status{display:flex;justify-content:space-between;align-items:center;padding:0 3.3vw 17px;color:#b6beca;gap:20px;font-size:13px}
+#gesture{white-space:nowrap;color:#8e99a9}
+#scene.link{grid-template-columns:1fr}
+#scene.link .info,#scene.link .tag{left:3.3%}
+#scene.code{grid-template-columns:1.45fr 1fr}
+#program{padding:clamp(18px,3vw,70px);display:flex;flex-direction:column;justify-content:center;gap:17px;background:#0e131b}
+#program h3{font:normal 28px Georgia}
+#program p{font-size:14px;color:var(--muted);max-width:55ch}
+#bits{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#bits button{position:relative;padding:12px 0;font:20px var(--mono);border:1px solid currentColor;color:var(--gold);background:#251f19}
+#bits button.odd{color:var(--ice);background:#10252a}
+#bits button:hover{background:#383f4f}
+#result{font:22px/1.3 Georgia;overflow-wrap:anywhere}
+#formula{color:var(--muted);font:13px/1.6 var(--mono)}
+#program .row{flex-wrap:wrap}
+#program .row button{font-size:13px}
+#trail{width:106px;text-align:center;font:14px var(--mono)}
+#modal{max-width:min(95vw,870px);width:100%;height:91vh;background:#11161e;color:#e6eaf1;border:1px solid #373e49;padding:0;border-radius:14px}
+#modal::backdrop{background:#03050ade;backdrop-filter:blur(5px)}
+#modal .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 6%;border-bottom:1px solid var(--line);background:#11161ef7}
+article{padding:28px 7% 70px;line-height:1.7;overflow-wrap:anywhere}
+article h1,article h2,article h3{font-family:Georgia;font-weight:400;color:#fff;line-height:1.2}
+article h1{font-size:36px}article h2{margin:40px 0 16px;font-size:27px;letter-spacing:-.4px}
+article h3{margin:20px 0 10px;font-size:20px}
+article p,article li{margin-bottom:14px}article pre,article blockquote{margin:18px 0;background:#0b1017;border-left:2px solid var(--gold);padding:14px 20px;white-space:pre-wrap}
+article blockquote p:last-child{margin:0}
+article table{border-collapse:collapse;font-size:14px}article td,article th{padding:7px 10px;border:1px solid #3b4049;text-align:left}
+article a{color:var(--ice)}article code{font:14px/1.6 var(--mono);color:#ffd496}
+@media(max-width:950px){footer{gap:10px}footer .index,#gesture{display:none}.tools{gap:1px}header{padding:11px 2vw}nav button{padding:8px 11px}.brand{font-size:25px}.copy{gap:10px}.copy p{font-size:13px}.set button{padding:6px 8px}}
+@media(max-width:740px){
+header{flex-wrap:wrap;min-height:0;padding:9px 4vw;gap:7px}.brand{font-size:24px}.brand svg{width:30px;height:30px}
+nav{order:3;width:100%}nav button{flex:1;font-size:13px;padding:6px}
+.tools button{font-size:12px;padding:5px 8px}
+#scene{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:520px}
+#scene.link,#scene.code{grid-template-rows:auto;grid-template-columns:1fr}#scene.code .pane{min-height:360px}
+#scene.link{min-height:390px}
+.pane+.pane,#program{border-top:1px solid var(--line);border-left:0}
+.info,#scene.link .info{top:12px;left:4%}.tag,#scene.link .tag{left:4%;bottom:8px;font-size:9px}
+h2{font-size:27px}.kicker{font-size:10px}.copy p{font-size:12px}.copy{gap:12px}
+footer{padding:10px 3%;justify-content:center;gap:8px}.row{gap:3px}.set button{font-size:12px;min-width:29px;padding:5px 7px}
+#status{font-size:12px;padding:2px 4% 14px}#program{gap:12px}.row>button{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body>
+<div id="work">
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#ffc477"><path d="M20 2 3 30 37 30Z M20 2V21L3 30 M20 21 37 30"/></g><g stroke="#78dddf"><path d="M20 38 3 10 37 10Z M20 38V19L3 10 M20 19 37 10"/></g></svg>Parallax</div>
+<nav aria-label="Study"><button id="twins" aria-pressed="true">Twins</button><button id="link">Linked paths</button><button id="code">Scale code</button></nav>
+<div class="tools"><button id="save" title="Save the current geometry as a PNG" aria-label="Save PNG"><svg viewBox="0 0 24 24"><path d="M3 18v3h18v-3 M12 3v13m-5-5 5 5 5-5"/></svg></button><button id="notes">Research notes <svg viewBox="0 0 24 24"><path d="M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15"/></svg></button></div></header>
+<main id="scene">
+<section class="pane" id="paneA"><div class="info"><div class="kicker" id="labelA"></div><div class="copy"><h2 id="titleA"></h2><p id="subA"></p></div></div><canvas id="a" tabindex="0" aria-label="First 3D view. Drag or use arrow keys to rotate."></canvas><div class="tag" id="tagA"></div></section>
+<section class="pane" id="paneB"><div class="info"><div class="kicker" id="labelB"></div><div class="copy"><h2 id="titleB"></h2><p id="subB"></p></div></div><canvas id="b" tabindex="0" aria-label="Second 3D view. Drag or use arrow keys to rotate."></canvas><div class="tag" id="tagB"></div></section>
+<aside id="program" hidden>
+<h3>Change one scale</h3>
+<p>Each letter controls a whole generation. Switch between even (E) and odd (O). The three axis projections stay fixed.</p>
+<div id="bits"></div>
+<div class="row"><span class="index">After level 8</span><div class="set"><button id="forever">All even</button><button id="repeat">Repeat 1–8</button></div></div>
+<div id="result" aria-live="polite"></div><div id="formula"></div>
+<div class="row"><span class="index">Inspect</span><div class="set"><button id="prev" aria-label="Previous level">←</button><span id="trail"></span><button id="next" aria-label="Next level">→</button></div><button id="clear">Reset code</button></div>
+<p id="explain"></p>
+</aside>
+</main>
+<footer>
+<div class="row"><div class="set" id="views"><button id="space">Space</button><button id="X">X</button><button id="Y">Y</button><button id="Z">Z</button></div><button id="orbit">▷ Orbit</button><button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button></div>
+<div class="row" id="display"><div class="set"><button id="mass">Mass</button><button id="net">Contacts</button></div><button id="ink" title="Remove colour and depth shading from both views">Same ink</button></div>
+<div class="row" id="depthRow"><span class="index" id="levelLabel">Depth</span><div class="set" id="depth"><button>1</button><button>2</button><button>3</button><button>4</button></div></div>
+</footer>
+<div id="status"><span id="caption"></span><span id="gesture">Drag to rotate &nbsp;·&nbsp; Scroll or pinch to zoom</span></div>
+</div>
+<dialog id="modal"><div class="bar"><span class="index">Parallax &nbsp; / &nbsp; Research draft</span><button id="close">Close ×</button></div><article>__PROOF__</article></dialog>
+<script>
+const D=__DATA__;
+__SCRIPT__
+</script></body></html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallax II · The diagonal</title>
+<style>
+:root{color-scheme:dark;--bg:#090c12;--panel:#10151c;--text:#f3f2ed;--muted:#aab5c3;--line:#29333e;--warm:#ffbf71;--cool:#78dce5;--accent:var(--warm);--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font:normal 30px/1.15 Georgia,serif;letter-spacing:-.65px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:14px;line-height:1.35;padding:8px 12px;border-radius:6px;white-space:nowrap}
+button:hover{color:white;background:#29303a}button[aria-pressed=true]{background:#303845;color:white}button,select,a{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,a:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+[hidden]{display:none!important}button:disabled{opacity:.3;cursor:default}
+header,nav,.row,.brand,.toolbar,.legend,.spread,.stat,.pair{display:flex;align-items:center}
+.spread,header,.toolbar{justify-content:space-between;gap:12px}
+.brand{gap:14px;font-size:28px}.brand svg{width:36px;height:36px}.brand i{font-size:24px;border-left:1px solid #3b444e;padding-left:15px;letter-spacing:-.3px;color:#cfd4da}
+header{height:76px;padding:0 3%;border-bottom:1px solid var(--line);gap:16px}
+.outline{border:1px solid #414955;color:var(--text)}
+.row{gap:7px;flex-wrap:wrap}.pair{gap:5px}.legend{gap:15px;flex-wrap:wrap}
+.index,.over,.readout{font:12px/1.5 var(--mono);letter-spacing:1.35px;text-transform:uppercase;color:var(--muted)}
+.over{color:var(--accent)}.index{font-size:11px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(430px,35vw,570px);min-height:calc(100svh - 76px)}
+#stage{display:flex;flex-direction:column;min-width:0;position:relative}
+#info{padding:4% 5% 0;pointer-events:none}
+h1{font-size:clamp(40px,4.3vw,76px);margin:3px 0 4px;letter-spacing:-1.7px}
+#descr{font-size:15px;color:#b8c1cc}
+#space{position:relative;min-height:400px;flex:1}
+#art{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}#art:active{cursor:grabbing}
+.toolbar{padding:16px 5% 23px;flex-wrap:wrap}.controls{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;background:#10151c;padding:3px}.controls button{font-size:13px;min-width:32px;padding:6px 10px}
+#hint{font-size:13px;color:#929eae;padding:0 5%}
+aside{background:var(--panel);padding:clamp(22px,2.1vw,40px);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:19px;min-width:0}
+aside p{font-size:14px;color:var(--muted);line-height:1.55}
+aside h2{font-size:30px;margin:0 0 6px}
+#fraction{background:none;border:0;border-bottom:1px solid #48515c;border-radius:0;max-width:100%;width:100%;min-width:55px;font:21px/1.5 var(--mono);color:var(--accent);letter-spacing:-.6px;padding:2px 4px}
+#quantity{background:#171e27;border:1px solid #374251;border-radius:5px;padding:8px 4px;color:#c8d2dd;font:13px 'Segoe UI',sans-serif}
+#ruler{width:100%;height:82px;display:block;cursor:crosshair;touch-action:none;margin:7px 0 0}
+fieldset{border:none;padding:0;margin:0;min-width:0}#pos{display:flex;align-items:center;gap:10px}#pos .outline{padding:6px 10px}
+#read{margin:6px 0 2px;font:14px var(--mono);color:var(--text);overflow-wrap:anywhere}
+section.rule{border-top:1px solid var(--line);padding-top:16px}
+#digits{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0 10px}
+#digits .column{display:grid;gap:4px;min-width:0}
+#digits button{font:16px var(--mono);padding:7px 0;background:#171e27;color:#94a2b1}
+#digits button:hover{background:#2a3442;color:white}
+#digits button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,#0b1118)}
+#digits .which{font:12px var(--mono);background:none;padding:4px 0;border-radius:0}
+#digits .here .which{color:white;border-bottom:1px solid white}
+#digits .here{background:#242c35;border-radius:5px}
+small{font-size:12px;color:var(--muted)}
+#program .controls button{min-width:0}
+#inspect{height:33px;color:var(--accent);padding-inline:6px}#inspect:disabled{opacity:.45}
+#warn{color:#ffaf98;font-size:13px;padding-top:6px}
+#property{font:23px/1.28 Georgia;color:var(--text);overflow-wrap:anywhere}
+#fact{margin:5px 0 10px;min-height:42px}
+.stat{align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;line-height:1.8;color:var(--muted)}
+.stat b{font:14px var(--mono);text-align:right;color:var(--text)}
+.dot{display:inline-block;height:7px;width:7px;border-radius:50%;margin-right:6px;background:var(--ink)}
+.legend{font-size:12px;color:#afb9c4;gap:12px;margin-top:9px}
+#more{border:1px solid #384350;color:#e4e9ed}
+#notes{max-width:min(94vw,880px);width:100%;height:92vh;background:#11171f;color:#e6ebf1;border:1px solid #3c4857;border-radius:11px;padding:0}
+#notes::backdrop{background:#03050ae8;backdrop-filter:blur(6px)}#notes .spread{position:sticky;top:0;background:#11171ffb;padding:11px 5%;border-bottom:1px solid var(--line)}
+article{padding:26px 7% 70px;line-height:1.68;overflow-wrap:anywhere}
+article h1{font-size:36px}article h2{font-size:26px;margin:32px 0 14px}article h3{font-size:21px;margin:18px 0 10px}
+article p,article li,article table{margin-bottom:15px}article a{color:var(--cool)}
+article pre{white-space:pre-wrap;background:#0b1016;padding:14px;border-left:2px solid var(--warm);font:14px/1.55 var(--mono)}
+article table{border-collapse:collapse;font-size:14px}article th,article td{border:1px solid #3b454f;padding:5px 10px;text-align:left}
+@media(max-width:1090px){.toolbar{justify-content:center;gap:8px}.brand i{display:none}#digits button{padding:6px 0}aside{gap:15px;padding:20px}header{padding:0 2%}header nav button{padding:7px 9px}#hint{text-align:center;font-size:12px}}
+@media(max-width:865px){header{height:auto;flex-wrap:wrap;padding:11px 4%;gap:9px}.brand{font-size:24px;gap:10px}.brand svg{width:29px;height:29px}.brand i{display:block;font-size:20px;padding-left:10px}nav{width:100%;order:3}nav button{flex:1}main{grid-template-columns:1fr}#info{padding:18px 5% 0}#space{min-height:clamp(280px,44vh,530px)}#hint{font-size:12px}#descr{font-size:13px}h1{font-size:35px}aside{border-top:1px solid var(--line);border-left:0;padding:24px 5% 38px}.toolbar{padding:10px 3% 15px;gap:6px}#more{font-size:12px;padding:7px 10px}.controls button,.toolbar button{font-size:12px;padding:6px 7px}.stat{font-size:12px}#digits button{padding:9px 0}#program .spread{flex-wrap:wrap;gap:5px}.index{font-size:10px}aside h2{font-size:26px}}
+@media(max-width:485px){.brand i{display:none}header nav button{font-size:12px;padding:6px}nav{overflow:auto}.toolbar{flex-wrap:wrap}article{padding:16px}article th,article td{padding:4px;font-size:11px}#hint{max-width:390px;margin:auto}#program .spread .controls{max-width:100%}}
+</style>
+</head><body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" stroke-width="1.35" fill="none" stroke-linejoin="round" aria-hidden="true"><path stroke="#ffbf71" d="M20 2 3 30 37 30Z M20 2V21L3 30 M20 21 37 30"/><path stroke="#78dce5" d="M20 38 3 10 37 10Z M20 38V19L3 10 M20 19 37 10"/></svg>Parallax II<i>The diagonal</i></div>
+<nav aria-label="Examples"><button id="thread">Thread</button><button id="dust">Dust</button><button id="break">Hidden break</button><button id="random">Shuffle ↗</button></nav>
+<button id="more">Research notes</button>
+</header>
+<main>
+<section id="stage">
+<div id="info"><div class="over" id="level"></div><h1 id="name"></h1><p id="descr"></p></div>
+<div id="space"><canvas id="art" aria-label="Rotatable mass projection with the body diagonal and its unique hit" tabindex="0"></canvas></div>
+<p id="hint"></p>
+<div class="toolbar"><div id="views" class="controls" aria-label="View"><button id="oblique">Space</button><button id="diag">Diagonal</button><button id="X">X</button><button id="Y">Y</button><button id="Z">Z</button></div>
+<div class="pair"><button id="line">Line</button><button id="orbit">▷ Orbit</button><button id="save" title="Save PNG" aria-label="Save PNG">↓ PNG</button></div></div>
+</section>
+<aside>
+<section>
+<h2>One point on a line</h2>
+<p>Each shape meets the cube’s diagonal just once. The position of that point gives the rule at every scale.</p>
+<canvas id="ruler" tabindex="0" aria-label="Allowed diagonal positions. Click to select a nearby repeating address or use the arrow keys."></canvas>
+<form id="pos"><select id="quantity" aria-label="Value to decode"><option value="position">Position</option><option value="moment">Moment M</option></select><input id="fraction" aria-label="Exact fraction" spellcheck="false" autocomplete="off" aria-describedby="read" title="Enter an exact fraction, such as 2/7 or 4/7"><button class="outline" type="submit">Decode</button></form>
+<div id="warn" role="alert" hidden></div>
+<div id="read"></div>
+</section>
+<section class="rule" id="program">
+<div class="spread"><span class="index">Base 8 · one digit per level</span><button class="outline" id="inspect">Inspect level 1</button></div>
+<div id="digits"></div>
+<div class="spread"><div class="controls" id="tails"><button id="repeat">Repeat block</button><button id="hold">Hold last</button></div><button id="shadow" class="outline">Match shadows</button></div>
+<div class="legend"><span><i class="dot" style="--ink:var(--warm)"></i>2, 5 connect</span><span><i class="dot" style="--ink:var(--cool)"></i>3, 4 break</span><span>3, 5 are reflected</span></div>
+</section>
+<section class="rule" aria-live="polite">
+<div id="property"></div><p id="fact"></p>
+<div class="stat"><span>Full diffraction</span><b>Matches Thread</b></div>
+<div class="stat"><span>Axial shadows</span><b id="shadows"></b></div>
+<div class="stat"><span>Diagonal moment M</span><b id="moment"></b></div>
+</section></aside>
+</main>
+<dialog id="notes"><div class="spread"><span class="index">Mathematical research draft</span><button id="close">Close ×</button></div><article>__PROOF__</article></dialog>
+<script>
+'use strict';
+const MASKS=__MASKS__;
+__SCRIPT__
+</script></body></html>

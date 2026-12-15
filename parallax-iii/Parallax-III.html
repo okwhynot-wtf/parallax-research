@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallax III · The infinite point</title>
+<style>
+:root{color-scheme:dark;--bg:#090c12;--panel:#0f141c;--rule:#28303b;--ink:#f4f1e9;--muted:#a7b4c5;--gold:#ffbf75;--sea:#7fe4df;--mono:Consolas,'Courier New',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}body{font:15px/1.48 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body{min-height:100vh;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit;border:1px solid #36404e;background:none;border-radius:7px;padding:8px 13px;min-height:37px}
+input,select{background:var(--bg);font:16px var(--mono);min-width:0}
+button{cursor:pointer;font-size:14px;white-space:nowrap;color:#ced7e1;line-height:1.25}
+button:hover,select:hover{background:#222e39;color:white}
+button[aria-pressed=true]{background:#263b42;color:#a3f6ee;border-color:#488782}
+button:disabled{opacity:.35;cursor:auto}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+[hidden]{display:none!important}
+header,nav,.flex,.spread,.brand,footer,.legend,.boxhead,.tools,.toolbar{display:flex;align-items:center;gap:10px}
+.flex,.spread,.tools,.toolbar{flex-wrap:wrap}
+.spread,.toolbar,header,footer,.boxhead{justify-content:space-between}
+header{padding:0 3.1%;min-height:72px;border-bottom:1px solid var(--rule)}
+.brand{font:26px var(--serif);gap:13px;letter-spacing:-.65px}
+.brand i{border-left:1px solid #44505c;padding-left:14px;color:#c5cdd7;font-size:23px}
+.brand svg{width:34px}
+nav{gap:4px}nav button,.tools button{border-color:transparent}
+nav button{padding:10px 16px}nav button[aria-pressed=true]{background:#202a36;color:white;border-color:#2b3846}
+main{display:flex;flex-direction:column;flex:1}
+h1,h2,h3{font:normal 26px/1.15 var(--serif);letter-spacing:-.5px}h1{font-size:clamp(30px,2.65vw,48px);letter-spacing:-1px}
+.sub,p{color:var(--muted)}.intro{padding:22px 3.2% 12px;min-height:104px;gap:16px}
+.intro p{max-width:830px;margin-top:7px;font-size:15px}
+.eyebrow,label small,.sup{font:600 11px/1.4 'Segoe UI',system-ui,sans-serif;text-transform:uppercase;letter-spacing:1.75px;color:var(--muted)}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:6px 3.2% 0;flex:1}
+figure{display:flex;flex-direction:column;min-width:0;position:relative}
+figure+figure:before{content:'';position:absolute;top:0;bottom:0;left:0;border-left:1px solid var(--rule);z-index:1;pointer-events:none}
+.boxhead{padding:0 4%;min-height:36px;gap:4px}
+.boxhead span:first-child{font:23px var(--serif);letter-spacing:-.35px}
+.gold,#aTitle{color:var(--gold)}.sea,#bTitle,a{color:var(--sea)}
+code,.mono,.metric{font-family:var(--mono)}
+.metric{color:#b6c3d1;font-size:14px;letter-spacing:.03em}
+.art{flex:1;min-height:clamp(275px,calc(100vh - 558px),880px);position:relative}
+canvas.scene{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab;inset:0}canvas.scene:active{cursor:grabbing}
+figcaption{text-align:center;color:var(--muted);font-size:13px;padding:4px 4%}
+.toolbar{padding:7px 3.2% 13px;color:var(--muted);font-size:13px}
+.tools{gap:3px}.tools button{font-size:13px;min-height:32px;padding:6px 10px}
+.legend{gap:18px;flex-wrap:wrap}.legend span:before{content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#fff;box-shadow:0 0 0 2px #0c1016,0 0 0 3px #d8dade}
+.legend span+span:before{background:var(--sea);border-radius:0;transform:rotate(45deg);box-shadow:0 0 0 2px #0c1016,0 0 0 3px var(--sea)}
+.controls{border-top:1px solid var(--rule);background:var(--panel);padding:20px 3.2%;display:grid;grid-template-columns:1fr 1fr;gap:5%;min-height:212px}
+.controls>div{min-width:0;position:relative}
+.controls h2{margin-bottom:10px}
+.controls p{font-size:14px;line-height:1.55;max-width:690px}
+.controls p+p{margin-top:8px}
+.controls .flex{gap:7px}
+.controls .eyebrow{margin-bottom:11px;display:block}
+.primary{background:var(--sea);border-color:var(--sea);font-weight:600;color:#0b2023}
+.primary:hover{background:#abfff8;color:#0d2020}
+.digits{font:20px/1.35 var(--mono);letter-spacing:.15em;white-space:nowrap}
+#rail{display:block;width:100%;height:62px;touch-action:none;cursor:crosshair;margin:3px 0 4px}
+.data{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 17px;margin:0 0 11px;font-size:14px}
+.data span:nth-child(3n+1){color:var(--muted)}
+.data .mono{font-size:14px}
+#sample,#goal{width:9em;letter-spacing:.08em}
+#catalogue input{width:10.4em}
+#family select{font-family:inherit;font-size:14px}
+#family{gap:8px;display:flex;flex-direction:column;align-items:stretch}
+.hint{color:var(--muted);font-size:13px;margin:7px 0 0}
+#progress{display:flex;align-items:center;gap:5px;font:20px var(--mono);margin:4px 0 10px}
+#progress b{color:var(--sea);font-weight:400;border-bottom:2px solid var(--sea)}
+#progress span{border-bottom:2px solid transparent}
+#progress span,#progress b{display:inline-flex;justify-content:center;min-width:16px;padding-bottom:4px}
+#depth{font:clamp(17px,1.65vw,28px) var(--mono);letter-spacing:-.03em;overflow-wrap:anywhere}
+strong{color:var(--ink);font-weight:600}.inline{display:inline-flex;align-items:center;gap:8px}
+#moves{margin-top:10px}
+#zoom .eyebrow{margin-bottom:5px}
+#zoom .spread{gap:8px}
+#result{margin-top:8px}
+#layers{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+#dimension{font:32px var(--serif);color:var(--sea)}
+#zoom #targetBar{margin:10px 0}
+#targetBar select{padding:7px 8px}
+footer{padding:10px 3.2%;font-size:12px;border-top:1px solid var(--rule);color:#95a3b5;min-height:42px;flex-wrap:wrap;background:var(--panel)}
+dialog{background:#111922;color:var(--ink);padding:0;width:min(870px,96vw);height:90vh;max-height:96vh;border-radius:14px;border:1px solid #344253}
+dialog::backdrop{background:#030609cc;backdrop-filter:blur(5px)}
+dialog .spread{background:#111922;position:sticky;top:0;border-bottom:1px solid #35404e;padding:14px 5%}
+article{padding:28px 6% 52px;line-height:1.65;font-size:16px}article h1{font-size:37px}article h2{font-size:27px;margin:34px 0 10px;color:var(--gold)}
+article h3{font-size:21px;margin:24px 0 10px}
+article p,article li{color:#d1d8df;margin-top:12px}
+article pre,article blockquote{background:#0a1017;border-left:2px solid var(--sea);margin:20px 0;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+article blockquote p{margin:0}
+table{border-collapse:collapse;margin:18px 0;width:100%;font-size:14px}
+td,th{padding:6px;text-align:left;border:1px solid #333f4e}
+@media(max-width:1100px){
+ .brand i{display:none}.controls{gap:3%}.controls .flex{gap:5px}.controls button{padding:8px 9px}
+ .digits{letter-spacing:.08em;font-size:18px}.intro p{max-width:645px}.legend{gap:12px}
+ #progress{gap:2px}.data{gap:5px 10px}.data .mono{font-size:13px}
+ .boxhead .metric{font-size:12px}.boxhead span:first-child{font-size:21px}
+}
+@media(max-width:840px){
+ header{padding:12px 4%;flex-wrap:wrap}nav{order:3;width:100%}nav button{flex:1;padding:8px 6px}
+ .brand{font-size:23px;gap:9px}.brand svg{width:28px}
+ .controls{grid-template-columns:1fr;gap:22px;padding:18px 5% 30px}
+ .intro{padding:16px 4% 9px;gap:11px}.intro p{font-size:14px;margin-top:6px}
+ #family{flex-direction:row;flex-wrap:wrap;gap:5px}#family select{font-size:13px}
+ .art{min-height:clamp(205px,44vw,340px)}.stage{margin:0 1%}
+ .toolbar{padding:12px 4%;gap:10px}.tools button{padding:6px 8px}
+ .boxhead{display:block;text-align:center}.boxhead span{display:block}.boxhead .metric{margin-top:4px}
+ .boxhead span:first-child{font-size:20px}figcaption{font-size:12px}
+ .data{grid-template-columns:1fr auto;gap:4px}.data span:nth-child(3n+1){display:none}
+ .digits{font-size:17px;letter-spacing:.06em}h1{font-size:29px}
+ .legend,footer{font-size:12px}.legend{gap:14px}article{padding:15px 5% 36px;font-size:15px}table{font-size:12px}
+}
+@media(max-width:480px){
+ .toolbar{gap:6px}.tools{gap:0}.tools button{font-size:12px;padding:6px 7px}.boxhead span:first-child{font-size:18px}
+ .art{min-height:48vw}#progress span,#progress b{min-width:14px;font-size:17px}
+ .intro p{font-size:13px}.controls button{font-size:13px}.controls h2{font-size:23px}
+ .digits{font-size:16px}.data .mono{font-size:12px}#catalogue input{width:9em}
+ #goal{width:7em}.legend{padding-left:4px}#hint{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" stroke-width="1.35" fill="none" stroke-linejoin="round"><path stroke="#ffbf71" d="M20 2 3 30 37 30Z M20 2V21L3 30 M20 21 37 30"/><path stroke="#78dce5" d="M20 38 3 10 37 10Z M20 38V19L3 10 M20 19 37 10"/></svg>Parallax III<i>The infinite point</i></div>
+<nav aria-label="Experiments"><button data-tab="catalogue">One point</button><button data-tab="zoom">Deep zoom</button><button data-tab="owners">Shared points</button></nav>
+<button id="notes">Research notes ↗</button>
+</header>
+<main>
+<section class="intro spread">
+<div><h1 id="title"></h1><p id="desc"></p></div>
+<button id="enter" class="primary">Explore a universal dust &nbsp; →</button>
+<div id="family" hidden>
+<select id="branch" aria-label="Which family"><option value="2345">Same diffraction · 4 rules</option><option value="24">Same diffraction + shadows · 2 rules</option></select>
+<select id="focus" aria-label="Zoom centre"><option value="P">Zoom at P · shared point</option><option value="Q">Zoom at Q · each diagonal hit</option></select>
+</div>
+</section>
+<section class="stage">
+<figure><div class="boxhead"><span id="aTitle">Thread</span><span class="metric" id="aMetric"></span></div>
+<div class="art"><canvas id="left" class="scene" aria-label="Thread, drag to rotate both objects"></canvas></div>
+<figcaption id="aCaption"></figcaption></figure>
+<figure><div class="boxhead"><span id="bTitle"></span><span class="metric" id="bMetric"></span></div>
+<div class="art"><canvas id="right" class="scene" aria-label="Selected fractal, drag to rotate both objects"></canvas></div>
+<figcaption id="bCaption"></figcaption></figure>
+</section>
+<div class="toolbar">
+<div class="legend" id="legend"><span id="pLabel">P &nbsp; Shared point</span><span id="qLabel">Q &nbsp; Diagonal hit</span></div>
+<span id="hint">Drag to rotate · Scroll to enlarge</span>
+<div class="tools">
+<button id="guide">Markers</button><button id="spin">Rotate</button><button data-axis="X">X</button><button data-axis="Y">Y</button><button data-axis="Z">Z</button><button id="home">Reset view</button><button id="save">Save PNG</button>
+</div>
+</div>
+<section id="catalogue" class="controls">
+<div>
+<div class="spread"><span class="eyebrow">Thread at x = y = 2/7</span><span class="eyebrow">Choose a point below</span></div>
+<canvas id="rail" aria-label="Click a point of the Cantor section. The input below also accepts its repeating digits."></canvas>
+<form class="flex" id="address"><label for="sample">z = 0.</label><input id="sample" aria-label="Repeating base eight digits of z" autocomplete="off" maxlength="12" value="1" inputmode="numeric" required pattern="[1235]+"><span class="sub">…₈</span><button>Repeat</button><button type="button" id="random">Shuffle</button></form>
+<div class="hint">Repeat any block of 1, 2, 3 and 5 in base eight.</div>
+</div>
+<div>
+<span class="eyebrow">From one height to a complete shape</span>
+<div class="data"><span>Height z</span><span id="heightWord" class="digits gold"></span><span id="heightVal" class="mono"></span>
+<span>Diagonal t</span><span id="hitWord" class="digits sea"></span><span id="hitVal" class="mono"></span></div>
+<p>Several shapes can pass through P. Choose the one whose diagonal hit Q lies farthest from the origin. Every height digit then gives one rule. <strong>1 → 4, &nbsp;2 → 2, &nbsp;3 → 5, &nbsp;5 → 3.</strong></p>
+</div>
+</section>
+<section id="zoom" class="controls" hidden>
+<div>
+<div class="spread"><span class="eyebrow">Grid zoom · depth</span><span id="depth" class="mono"></span></div>
+<div id="progress" aria-label="Upcoming construction rules"></div>
+<p id="atPoint"></p>
+<div class="flex" id="moves"><button id="start">Origin</button><button id="back" aria-label="Zoom out one level">÷ 8</button><button id="next" class="primary">Zoom × 8</button><button id="auto">Play</button><button id="reveal" hidden>First difference</button></div>
+</div>
+<div>
+<div class="spread"><span class="eyebrow">Find a shape inside this dust</span><div class="flex"><button id="thread">Find Thread</button><button id="dust">Find Dust</button></div></div>
+<form id="targetBar" class="flex">
+<label for="goal">Repeat</label><input id="goal" required maxlength="32" autocomplete="off" inputmode="numeric" value="2" aria-label="Target repeating rules">
+<label for="precision">Match</label><select id="precision" aria-label="Matching levels"></select><button class="primary">Jump</button>
+</form>
+<p id="result" aria-live="polite"></p>
+</div>
+</section>
+<section id="owners" class="controls" hidden>
+<div>
+<span class="eyebrow">Inspect a set of points</span>
+<div id="layers"><button data-layer="p">40 private</button><button data-layer="s">64 private</button><button data-layer="c">6 common</button><button data-layer="u">286 combined</button></div>
+<p id="layerInfo"></p>
+</div>
+<div>
+<div class="spread"><span class="eyebrow">Hausdorff dimension</span><span id="dimension"></span></div>
+<p id="layerText"></p>
+</div>
+</section>
+</main>
+<footer><span id="resolution"></span><span>Parallax III &nbsp; / &nbsp; 15 December 2026 &nbsp; / &nbsp; Research draft</span></footer>
+<dialog id="proof"><div class="spread"><h2>Research notes</h2><button id="close">Close &nbsp; ×</button></div><article><h1>Parallax III · The infinite point</h1>
+<p><strong>A line through a linked fractal selects a whole family of shapes. A single dust recovers them under magnification.</strong></p>
+<p>Research draft for Matt Scherf · 15 December 2026 · AI-assisted mathematical work. The finite checks are reproducible. The arguments below await independent review. Historical priority is open.</p>
+<h2>The experiment</h2>
+<p>On the left is Thread. Pick a point P of Thread with its first two coordinates equal to 2/7. Look at all shapes in our family that pass through P. Each has one point Q on the long diagonal of the unit cube. Keep the shape whose Q is farthest from the origin.</p>
+<p>This operation sends one small section of Thread onto the entire family, one to one. It comes from the way the shapes overlap in space. We can also apply the operation to points elsewhere in Thread.</p>
+<blockquote>
+<p>Sample P from Thread with its natural mass. With probability one, the selected shape through P is a Cantor dust. Magnify the two objects together, always using the grid cell containing this same P. Thread keeps reproducing itself. The dust comes arbitrarily close to every member of the family, including Thread. At every finite step the magnified dust still has no path between distinct points.</p>
+</blockquote>
+<p>All the full grid views have identical ideal diffraction. We can impose the additional requirement of identical projected masses along all three axes. The same result holds within the resulting two-rule family.</p>
+<p>There are two ways for a point to encode a shape here. The diagonal point Q belongs to exactly one member. The shared point P uses a fixed geometric selection rule, since it can lie in many members. Both points lie in the selected object. Coordinates are exact, with axes, origin and scale known. A finite number of digits only gives a finite guarantee.</p>
+<h2>1. The four rules</h2>
+<p>Use three digits for a triple. Form the set A of 28 triples by taking all cyclic coordinate shifts of the following seeds, discarding duplicates.</p>
+<pre><code>011 021 112 122 135 142 152 222 225 235
+</code></pre>
+<p>Let B = {000, 022, 202, 220}, A′ = 555 − A and B′ = 222 − B. Use componentwise operations and all possible sums.</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Allowed cells D</th>
+<th>Constant rule</th>
+<th>Components of the face graph</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>A + B</td>
+<td>Thread</td>
+<td>112 together</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A′ + B</td>
+<td>Reflected Dust</td>
+<td>97, 5, 5, 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A + B′</td>
+<td>Dust</td>
+<td>97, 5, 5, 5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A′ + B′</td>
+<td>Reflected Thread</td>
+<td>112 together</td>
+</tr>
+</tbody>
+</table>
+<p>For an infinite word w of labels, keep the same mask D at every location at a given depth. Use the next label at the next depth. Write T for Thread. In formulae,</p>
+<pre><code>K(w) = { Σⱼ vⱼ / 8ʲ   with vⱼ ∈ D(wⱼ), j ≥ 1 }.
+T = K(222…).
+</code></pre>
+<p>Write μ(w) for the distribution obtained by independent uniform choices of the vⱼ. Each mask has 112 distinct cells. Each series is a point of the support, since every finite prefix has positive probability. The sets are compact by convergence and compactness of the digit space.</p>
+<p><strong>Self-similarity.</strong> One repeated label gives 112 similarities of ratio 1/8. Repeating a block of m labels gives 112ᵐ similarities of ratio 8⁻ᵐ. In general the recursion depends on the level. The explicit universal dust below has a nonperiodic construction. Thread and the union in §7 are ordinary finite self-similar sets.</p>
+<p><strong>Diffraction.</strong> Each digit is the sum of two independent uniform draws because all 28 × 4 representations are distinct. For two independent copies of a draw, reflecting that summand negates its difference. Exchanging the two copies gives the same law. The law of the complete vector difference X − X′ is therefore independent of w. Its Fourier transform is the intensity |μ̂(w)(ξ)|² for every real frequency vector ξ. These are exact ideal measurements of the specified mass.</p>
+<p><strong>Shadows.</strong> Under any coordinate projection that drops one axis, both B and B′ give all four corners of the projected square once each. Thus all words over {2,4} have the same three projected probability measures as Thread. A reflected anchor has different transverse support. For example the pair 11 occurs in the original projection and is absent from the reflected one. A first reflected step therefore changes a projected support, as witnessed by points in the interior of a missing grid square. The two-rule subfamily is exactly the one with Thread's registered axial shadows among the four-rule words.</p>
+<p><strong>Diagonal.</strong> Every mask reaches both extremes in each coordinate. The bounding box is the unit cube. No digit has two coordinates in {0,7}. Hence no point can have two coordinates on base-eight grid boundaries, since both would need eventually extreme digits. A diagonal point has unambiguous expansions. Each mask D(i) has just one diagonal digit, iii. Consequently</p>
+<pre><code>t(w) = Σⱼ wⱼ / 8ʲ,     Q(w) = (t(w), t(w), t(w))
+</code></pre>
+<p>is the unique diagonal point of K(w). Distinct words always give distinct shapes. The proof uses only this explicit family. It is independent of the broader inverse problem proposed in Parallax II.</p>
+<h2>2. The entire catalogue on a line</h2>
+<p>Intersect Thread with the line x = y = 2/7. In base eight the first two coordinates are both 0.222… . The only Thread digits there are 221, 222, 223 and 225. All four heights are interior digits. Every sequence of them occurs, so the section is a Cantor set of dimension log(4)/log(8) = 2/3.</p>
+<table>
+<thead>
+<tr>
+<th>Height digit</th>
+<th>Spatial digit</th>
+<th>All labels containing it</th>
+<th>Largest label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>221</td>
+<td>2, 4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>222</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>223</td>
+<td>2, 4, 5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>225</td>
+<td>2, 3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>For any spatial digit v, write I(v) for the labels whose masks contain v. If a point has a unique coordinate expansion v₁v₂…, the words of the shapes containing it form exactly the product of the I(vⱼ). Choices at different depths are independent in the set-theoretic sense. The farthest Q comes from choosing the maximum in each column. Any other choice decreases t.</p>
+<p>The final column is a permutation of the four labels. Its inverse is</p>
+<pre><code>h(2) = 2,   h(3) = 5,   h(4) = 1,   h(5) = 3.
+P(w) = (2/7, 2/7, Σⱼ h(wⱼ) / 8ʲ).
+</code></pre>
+<p>Thus P(w) lies in T and K(w), and the farthest-diagonal rule applied to P(w) recovers w. It is a bijection between the section and the family. At the lower endpoint, P = (2/7, 2/7, 1/7) selects Dust. At P = (2/7, 2/7, 2/7) it selects Thread.</p>
+<p>For the two-rule version restrict the heights to digits 1 and 2. Now there is an especially simple relation between the coordinates of the two points,</p>
+<pre><code>z = 3/7 − t/2.
+</code></pre>
+<p><strong>Stability.</strong> If two words first differ at digit n, their heights differ by between (3/7)8⁻ⁿ and (32/7)8⁻ⁿ, by bounding all later digits. Their shapes are at Hausdorff distance at most √3 · 8⁻⁽ⁿ⁻¹⁾ since earlier cubes agree. For a lower bound, take the diagonal point of the first shape. It lies in a depth-n cube omitted by the other shape and is at least (2/7)8⁻ⁿ from its boundary. Thus this catalogue and the family in Hausdorff distance are bi-Lipschitz. The decoder preserves scale up to fixed factors.</p>
+<h2>3. What one magnification means</h2>
+<p>For a point P away from grid boundaries let Cₙ(P) be its unique depth-n grid cube, of side 8⁻ⁿ, with lower corner aₙ. Let σ delete the first letter of a word. Use the following precise operation, with the bar denoting closure.</p>
+<pre><code>Zₙ(K,P) = closure { 8ⁿ(x − aₙ)   for x ∈ K ∩ interior(Cₙ(P)) }.
+Pₙ = 8ⁿ(P − aₙ).
+</code></pre>
+<p>For any P in K(w) with unambiguous interior coordinates we have exactly</p>
+<pre><code>Zₙ(K(w),P) = K(σⁿw).
+</code></pre>
+<p>Indeed the prefix of a point in the open cube is forced. All points of the remaining tail can be approximated by interior ones by following any finite prefix with diagonal digits. Closure therefore restores the whole selected copy, without importing stray points from neighbours on the boundary. For mass, faces are null by the face counts in §8. Restrict, normalise and rescale to obtain μ(σⁿw).</p>
+<p>At the section point P(w), the new mark is P(σⁿw). At Q(w), it is Q(σⁿw). In particular zooming at the very point that uniquely specifies the whole shape recovers an exact suffix, and the new diagonal point identifies that suffix in turn. In both cases the possible full shapes under magnification are governed by the same shift.</p>
+<p>At P(w), Thread is present as a second shape undergoing the identical spatial transformation. Its rescaled set is always T.</p>
+<h2>4. An explicit dust containing the whole family as zoom limits</h2>
+<p>In increasing order of word length concatenate all words over 2,3,4,5, in lexical order within each length. Call this nonperiodic word Ω. The spaces below are for reading only.</p>
+<pre><code>2 3 4 5   22 23 24 25 32 33 34 35 42 43 44 45 52 53 54 55   222 223 …
+</code></pre>
+<p>Let K★ = K(Ω). The shared P has height 0.2513… in base eight. Its other mark Q has three coordinates equal to 0.2345… in base eight. These are two different points of one fixed dust.</p>
+<p><strong>Claim.</strong> The collection of all limits along depths tending to infinity at either mark is exactly {K(w)} for all four-rule words. With the mark retained the corresponding limits are exactly (K(w), P(w)) or (K(w), Q(w)), respectively.</p>
+<p><strong>Proof.</strong> For any target w, seek the first m letters as a complete block in the length-m list. Its starting depth, counted from zero, is</p>
+<pre><code>N = Σ_{j=1}^{m−1} j bʲ + m · rank(w₁…wₘ).
+</code></pre>
+<p>Here b is the alphabet size and rank starts at zero, interpreting the letters as digits 0 through b−1 in order. Depths tend to infinity with m. The two sets agree on all depth-m cubes. Pair points with the same prefix to get</p>
+<pre><code>Hausdorff distance ≤ √3 / 8ᵐ.
+</code></pre>
+<p>The same bound holds for a coupling of the masses with probability one, using identical first m digit draws. The marked points converge as well. Conversely any sequence of suffixes has a subsequence stabilising on each finite prefix. Its shapes and marks converge to those of that one limiting word. This proves exhaustiveness for these grid views.</p>
+<p>For example, at depth 6,372 the list of six-letter words begins. Six twos are followed by five more twos from the next block. The first discrepancy with Thread is at position 12. Thus the distance is at most √3 / 8¹¹, below 2.02 × 10⁻¹⁰ of the unit side. At no finite depth does the shape become Thread. Each suffix contains infinitely many breaking steps, hence gives Cantor dust by §8.</p>
+<p><strong>Fixed shadows.</strong> Replace the alphabet by 2,4 and list 2 4 22 24 42 44 … . The argument gives every two-rule target, preserves all three axial masses and diffraction at every full step, and still has Thread as a limit. This is a different fixed dust. Changing the family selector in the viewer changes which one we study.</p>
+<p>In this version the first six-letter block starts at depth 258. Eleven consecutive twos make the same error estimate available. At depth 269 the sequence starts with 4 instead. The distance from Thread is now at least 1/28 by the diagonal lower bound in §2. The three shadows and the diffraction still agree. The control labelled <strong>First difference</strong> skips the matching prefix, advancing the target by the same prefix length.</p>
+<p><strong>The quantifiers matter.</strong> One fixed point and one fixed dust suffice for the whole chosen family. Different targets require different sequences of depths. The dust contains no linked curves. The linked curves belong to a limit. The explorer computes depth numbers and rule words exactly, while the pictures display finite samples of cell centres.</p>
+<h2>5. What survives a round window?</h2>
+<p>One might suspect the grid window creates the appearance of links. Consider the actual dust centred at its fixed shared point P = P(Ω). For each n translate by −P, magnify by 8ⁿ and intersect with a closed ball of radius R, with 0 &lt; R &lt; 1/7. The mark Pₙ is always at least 1/7 from the edge of the unit cube in every coordinate. This entire ball therefore sees only the selected copy. Inside it the view is exactly</p>
+<pre><code>(K(σⁿΩ) − Pₙ) ∩ closed ball(0,R).
+</code></pre>
+<p>Take the depths approaching Thread in §4. Before cutting by the ball, the translated copies converge to T − P(222…). The cropped nonempty compact sets have a Hausdorff-convergent subsequence by compactness of the hyperspace of the closed ball. Its limit contains the entire part of this translated Thread strictly inside the ball, since approximants to any such point eventually belong to the ball. It is contained in the closed-ball cut of the same Thread. In particular it contains linked curves in every neighbourhood of the origin, by §8. Dividing by R gives the usual unit-ball version. At Q(Ω) the same argument works with any radius less than 2/7.</p>
+<p>No boundary regularity of a spherical cut is needed. This proves the existence of centred limits with links. The precise list of full family members, and equality of diffraction, are statements about the complete grid copies. Cropping can change diffraction.</p>
+<h2>6. The effect is typical inside the original Thread</h2>
+<p>The list in §4 makes exact navigation possible. Could a point of the ordinary self-similar Thread do this without our arranging the list?</p>
+<p>Take X with law μ(222…). Its independent spatial digits are uniform on the 112 cells of Thread. With probability one X avoids grid boundaries. Use the same farthest-diagonal rule on the shapes containing X. The chosen labels are independent with the following counts out of 112.</p>
+<table>
+<thead>
+<tr>
+<th>Chosen label</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All four rules allowed</td>
+<td>40</td>
+<td>18</td>
+<td>36</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Matching shadows required</td>
+<td>64</td>
+<td>0</td>
+<td>48</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Every allowed finite word has positive probability in a given block of its length. In disjoint blocks the events are independent. The probability of missing it in k trials is (1 − p)ᵏ, tending to zero. Apply the argument after each starting depth and intersect over the countably many finite words. With probability one each occurs infinitely often.</p>
+<p>Thus the selected shape is dust, and the proof in §4 recovers every target at X in the unmarked grid views. This is true simultaneously for the two choices of family. The mark X need not be on our special line.</p>
+<p><strong>Even the special marks return.</strong> For any finite target prefix prescribe its spatial digits 22h(i) in X. Each such finite block also occurs infinitely often almost surely. On the corresponding subsequence, the marked views converge to (K(w), P(w)). This holds for all infinite words on a single probability-one event, since we imposed only countably many finite tests. Applying §5 along this subsequence, with R strictly below 1/7, again gives a centred limit containing linked curves. For a general X the mark eventually has the required margin along this subsequence.</p>
+<p>The family is chosen in advance. A typical point has many memberships. Choosing the most distant diagonal hit is part of the recovery rule.</p>
+<h2>7. How much of a fractal identifies it uniquely?</h2>
+<p>For each individual member K(w) call a point private if no other member of the specified family contains it. There is a big difference between the number of such points and the probability of sampling one.</p>
+<table>
+<thead>
+<tr>
+<th>Number of eligible labels per digit</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Among all distinct spatial digits</td>
+<td>160</td>
+<td>96</td>
+<td>24</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Inside any one mask</td>
+<td>40</td>
+<td>48</td>
+<td>18</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>For a private point, every digit of any address in K(w) must have only its own label available. Otherwise switch one label and obtain a different shape containing the point. Conversely every such digit sequence away from grid boundaries gives a private point. There are 40 choices at each level, hence dimension log(40)/log(8) ≈ 1.773976. The possible boundary exception has dimension at most one by §8. The private set has positive finite Hausdorff measure at its own dimension. Its natural μ(w) mass is zero, since the fraction surviving n steps is (40/112)ⁿ.</p>
+<p>Within the family with identical shadows there are 48 shared cells and 64 private choices in each mask. The private set has dimension log(64)/log(8) = <strong>exactly two</strong>, again with zero natural mass. These statements apply to every eligible word, including the universal dust. The displayed private layers include their boundary limits.</p>
+<p><strong>How many other shapes contain a typical point?</strong> Measure the set of their diagonal coordinates t. For a point with unique expansion, the allowed t digits at step j form I(vⱼ). If n steps have multiplicities m₁,…,mₙ then there are exactly ∏ mⱼ possible prefixes. For a fixed K(w) the multiplicities are independent and have the same distribution at every depth by the table. The strong law applied to their logarithms gives the almost sure dimension</p>
+<pre><code>(48 log 2 + 18 log 3 + 6 log 4) / (112 log 8) ≈ 0.263480.
+</code></pre>
+<p>Indeed the prefix cover gives the upper bound and independent uniform choices among eligible labels give the matching ball estimate, using the limiting average of log mⱼ. In the fixed-shadow family this dimension is (48/112) log(2)/log(8) = <strong>1/7</strong>. A typical point of Thread therefore belongs to uncountably many other members even after fixing the three shadows. All but countably many of those two-rule words have infinitely many 4s and give dust.</p>
+<p><strong>What every member has in common.</strong> Exactly six spatial digits are available under all four rules,</p>
+<pre><code>234 342 354 423 435 543.
+</code></pre>
+<p>Repeating this six-cell mask produces the whole intersection, of dimension log(6)/log(8) ≈ 0.861654. For a unique expansion this follows by choosing labels independently. At a grid ambiguity there can be only two coordinate expansions by §1. Both have an eventually extreme coordinate. No common digit has an extreme coordinate. Choose a label that excludes the first expansion at a late step, and another that excludes the second at a different late step. This word omits the point. Thus ambiguities add nothing.</p>
+<p><strong>One ordinary self-similar carrier.</strong> The union U of all members is exactly the attractor of the 286 distinct digits in the union of the masks. Any address using those digits admits at least one label choice per level. Conversely every member uses only those digits. Its dimension is log(286)/log(8) ≈ 2.719957. Its first face graph is connected with 14 matching transverse pairs on each axis. The argument of §8 gives path connectedness. Each eligible diagonal point in U belongs to exactly one member, even though a six-cell dust belongs to them all. A native zoom of U repeats U. The varying zooms in §4 are taken in the selected member.</p>
+<h2>8. Geometry behind the claims</h2>
+<p><strong>Dimension and boundaries.</strong> For k choices per level there are kⁿ cylinders of side 8⁻ⁿ. A ball of comparable radius intersects a bounded number of these grid cubes. Give each symbolic prefix probability k⁻ⁿ. The ball estimate and the cube covers bound Hausdorff measure above and away from zero at exponent log(k)/log(8). In particular the dimension of every individual member is log(112)/log(8) ≈ 2.269118. For an individual member each coordinate face admits at most eight digit choices at every step. After a finite prefix a grid boundary forces that coordinate to stay extreme. All grid-boundary contributions together have dimension at most log(8)/log(8) = 1 by a countable union of such covers. They have zero natural mass.</p>
+<p><strong>Contacts.</strong> A face neighbour is a pair of grid cubes differing by one in one index. For contact, on the next level one side needs the digit 7 and the other 0 in that direction, with matching transverse digits. Each mask gives two matching pairs per axis. Continuing such matches gives a genuine limit contact. The transverse digits on these faces are interior, hence matching is necessary as well. No limit contacts occur across corners or edges by §1.</p>
+<p><strong>Connected cases.</strong> When every finite face graph of the repeated substitution is connected, the nested unions of closed cubes are connected, hence so is their intersection. This applies to Thread and U, by replacing vertices with their connected graphs and continuing every old join. They have finite covers by connected copies of arbitrarily small diameter. The union of all copies through a point contains a relative neighbourhood, since the other finitely many compact copies miss the point. This yields local connectedness and hence path connectedness of these compact connected metric spaces.</p>
+<p><strong>Breaking cases.</strong> In rule 4 the five-cell group 621, 713, 721, 722, 723 contains the two positive x matching digits. Their negative counterparts lie in the 97-cell group. Cyclic shifts account for the other directions. Rule 3 reverses the directions. Consequently at each breaking step a small group can attach only to one large group in a neighbouring parent. No two large groups can be joined. Every connected subset is confined to at most four adjacent parent boxes, with diameter at most 2√3 times the parent side. Infinitely many breaks force diameter zero. There are no isolated points because every address admits distinct nearby continuations. This is Cantor dust.</p>
+<p><strong>Why Thread contains links.</strong> The following is the geometric argument from Parallax I, §5. In the first face graph close each row into a cycle.</p>
+<pre><code>323 223 222 221 321 421 521 522 523 423
+212 112 122 123 124 134 234 233 232 332 322 312
+</code></pre>
+<p>The first polygon of cell centres bounds a rectangle at y = 2 in integer centre coordinates. The second crosses its interior once at 322 and misses its boundary, giving absolute linking number one.</p>
+<p>Inside each cube use designated face points with both transverse coordinates 3/7. For the two x faces use the chains 033 → 043 → 143 and 733 → 723 → 623. Cycle coordinates to get the other four. Join the inner ends by a simple shortest route in the connected group of 73 strictly interior cells. Reverse the exit chain. Recursively substitute this construction inside each visited cube, matching the shared face points. Subdivide a parameter interval according to each chain. Piecewise linear approximants converge uniformly since the containing cells shrink.</p>
+<p>Only the first child can continue indefinitely on the entry face. The second uses a sideways and an inward face and its next chain avoids the entry face. The same holds at the exit. Other outside faces are avoided. Each limiting arc therefore meets its containing boundary just at the prescribed endpoints. Distinct child arcs can meet only at consecutive assigned endpoints, and the parameter intervals shrink. This gives simple arcs and two disjoint Jordan curves. The centre polygons can be deformed to these curves by interpolating inside their respective cells, moving the shared face points consistently. The components stay disjoint throughout, preserving linking number. Every relative neighbourhood in Thread contains a small copy of Thread, hence contains links.</p>
+<h2>9. Scope and related mathematics</h2>
+<p>Different shapes as limits of magnification have a substantial history. <a href="https://arxiv.org/abs/1406.7643">Chen and Rossi, Locally rich compact sets</a>, construct sets with very broad tangent collections. <a href="https://arxiv.org/abs/1104.0088">Bandt and Käenmäki, Local structure of self-affine sets</a>, study disconnected sets with interval fibres in magnified limits. Listing all finite words is also a familiar device in symbolic dynamics.</p>
+<p>The particular result proposed here combines an explicit line section of a linked self-similar fractal, extremal selection by membership, exact equality of every full grid diffraction pattern, an optional constraint on all axial shadows, and linked curves in centred limits of dust. These precedents make it important to describe the combination precisely. A limited search cannot establish priority.</p>
+<p>The file <code>verify.py</code> constructs the masks directly and checks the finite inputs, including the incidence table, point counts, face groups, displacement histograms, projections and zoom indexing. The earlier Parallax I proof and its finite verifier are included in the research archive for the linking argument. The infinite conclusions depend on the reasoning above. No image, measurement of finite precision or finite enumeration by itself proves them.</p></article></dialog>
+<script>
+'use strict';
+const DATA={"masks":{"2":[[0,1,1],[0,2,1],[0,3,3],[0,4,3],[1,0,1],[1,0,2],[1,1,0],[1,1,2],[1,2,1],[1,2,2],[1,2,3],[1,2,4],[1,3,2],[1,3,4],[1,3,5],[1,4,2],[1,4,3],[1,4,4],[1,5,2],[1,5,7],[1,6,4],[1,7,4],[2,1,0],[2,1,1],[2,1,2],[2,1,3],[2,1,4],[2,1,5],[2,2,1],[2,2,2],[2,2,3],[2,2,5],[2,3,1],[2,3,2],[2,3,3],[2,3,4],[2,3,5],[2,3,6],[2,3,7],[2,4,1],[2,4,3],[2,4,4],[2,4,7],[2,5,2],[2,5,7],[2,7,4],[3,0,3],[3,0,4],[3,1,2],[3,1,4],[3,2,1],[3,2,2],[3,2,3],[3,2,4],[3,3,0],[3,3,2],[3,3,7],[3,4,1],[3,4,2],[3,4,4],[3,5,1],[3,5,2],[3,5,4],[3,5,5],[3,6,2],[3,7,2],[3,7,3],[3,7,4],[4,1,2],[4,1,3],[4,1,4],[4,1,6],[4,1,7],[4,2,1],[4,2,3],[4,2,4],[4,2,7],[4,3,0],[4,3,1],[4,3,2],[4,3,4],[4,3,5],[4,3,7],[4,4,1],[4,4,2],[4,4,3],[4,4,5],[4,5,4],[4,5,5],[4,7,2],[5,1,3],[5,2,1],[5,2,2],[5,2,3],[5,3,5],[5,4,3],[5,4,4],[5,4,5],[5,5,3],[5,5,4],[5,7,1],[5,7,2],[6,2,3],[6,4,1],[7,1,5],[7,2,3],[7,2,4],[7,2,5],[7,3,3],[7,4,1],[7,4,2],[7,4,3]],"3":[[0,3,2],[0,3,3],[0,3,4],[0,4,2],[0,5,4],[0,5,5],[0,5,6],[0,6,4],[1,3,4],[1,5,6],[2,0,3],[2,0,4],[2,2,5],[2,2,6],[2,3,4],[2,3,5],[2,3,6],[2,4,4],[2,5,2],[2,5,3],[2,5,4],[2,6,2],[3,0,3],[3,2,0],[3,2,5],[3,3,0],[3,3,3],[3,3,4],[3,3,6],[3,4,0],[3,4,1],[3,4,2],[3,4,3],[3,4,4],[3,4,5],[3,5,2],[3,5,4],[3,5,5],[3,5,6],[3,6,2],[3,6,3],[3,6,5],[3,6,6],[3,6,7],[4,0,3],[4,0,5],[4,0,6],[4,1,3],[4,2,0],[4,2,3],[4,2,4],[4,2,5],[4,3,3],[4,3,4],[4,3,5],[4,4,2],[4,4,3],[4,4,5],[4,5,3],[4,5,4],[4,5,5],[4,5,6],[4,6,5],[4,6,7],[4,7,5],[4,7,6],[5,0,5],[5,2,2],[5,2,3],[5,3,2],[5,3,4],[5,3,5],[5,3,6],[5,4,0],[5,4,2],[5,4,3],[5,4,4],[5,4,5],[5,4,6],[5,4,7],[5,5,0],[5,5,3],[5,5,4],[5,5,6],[5,6,0],[5,6,1],[5,6,3],[5,6,4],[5,6,5],[5,6,6],[6,0,5],[6,1,5],[6,2,2],[6,2,3],[6,3,3],[6,3,5],[6,3,6],[6,4,0],[6,4,5],[6,4,7],[6,5,3],[6,5,4],[6,5,5],[6,5,6],[6,6,3],[6,6,5],[6,7,3],[6,7,4],[7,3,6],[7,4,6],[7,5,4],[7,6,4]],"4":[[0,1,3],[0,2,3],[0,3,1],[0,4,1],[1,0,3],[1,0,4],[1,1,2],[1,1,4],[1,2,1],[1,2,2],[1,2,3],[1,2,4],[1,3,0],[1,3,2],[1,3,7],[1,4,1],[1,4,2],[1,4,4],[1,5,4],[1,5,5],[1,6,2],[1,7,2],[2,1,1],[2,1,2],[2,1,3],[2,1,4],[2,1,6],[2,1,7],[2,2,1],[2,2,3],[2,2,4],[2,2,7],[2,3,0],[2,3,1],[2,3,2],[2,3,3],[2,3,4],[2,3,5],[2,3,7],[2,4,1],[2,4,2],[2,4,3],[2,4,5],[2,5,4],[2,5,5],[2,7,2],[3,0,1],[3,0,2],[3,1,0],[3,1,2],[3,2,1],[3,2,2],[3,2,3],[3,2,4],[3,3,2],[3,3,4],[3,3,5],[3,4,2],[3,4,3],[3,4,4],[3,5,2],[3,5,3],[3,5,4],[3,5,7],[3,6,4],[3,7,1],[3,7,2],[3,7,4],[4,1,0],[4,1,1],[4,1,2],[4,1,4],[4,1,5],[4,2,1],[4,2,2],[4,2,3],[4,2,5],[4,3,2],[4,3,3],[4,3,4],[4,3,5],[4,3,6],[4,3,7],[4,4,1],[4,4,3],[4,4,4],[4,4,7],[4,5,2],[4,5,7],[4,7,4],[5,1,5],[5,2,3],[5,2,4],[5,2,5],[5,3,3],[5,4,1],[5,4,2],[5,4,3],[5,5,1],[5,5,2],[5,7,3],[5,7,4],[6,2,1],[6,4,3],[7,1,3],[7,2,1],[7,2,2],[7,2,3],[7,3,5],[7,4,3],[7,4,4],[7,4,5]],"5":[[0,3,4],[0,3,5],[0,3,6],[0,4,4],[0,5,2],[0,5,3],[0,5,4],[0,6,2],[1,3,6],[1,5,4],[2,0,5],[2,0,6],[2,2,3],[2,2,4],[2,3,2],[2,3,3],[2,3,4],[2,4,2],[2,5,4],[2,5,5],[2,5,6],[2,6,4],[3,0,5],[3,2,2],[3,2,3],[3,3,2],[3,3,4],[3,3,5],[3,3,6],[3,4,0],[3,4,2],[3,4,3],[3,4,5],[3,4,6],[3,4,7],[3,5,0],[3,5,3],[3,5,4],[3,5,6],[3,6,0],[3,6,1],[3,6,3],[3,6,4],[3,6,5],[4,0,3],[4,0,4],[4,0,5],[4,1,5],[4,2,2],[4,2,3],[4,2,5],[4,2,6],[4,3,3],[4,3,5],[4,3,6],[4,4,0],[4,4,5],[4,4,7],[4,5,3],[4,5,4],[4,5,5],[4,5,6],[4,6,3],[4,6,5],[4,7,3],[4,7,4],[5,0,3],[5,2,0],[5,2,5],[5,3,0],[5,3,3],[5,3,4],[5,3,6],[5,4,0],[5,4,1],[5,4,2],[5,4,3],[5,4,4],[5,4,5],[5,4,6],[5,5,2],[5,5,4],[5,5,5],[5,5,6],[5,6,2],[5,6,3],[5,6,4],[5,6,5],[5,6,6],[5,6,7],[6,0,3],[6,1,3],[6,2,0],[6,2,5],[6,3,3],[6,3,4],[6,3,5],[6,4,2],[6,4,3],[6,4,5],[6,5,3],[6,5,4],[6,5,5],[6,5,6],[6,6,5],[6,6,7],[6,7,5],[6,7,6],[7,3,4],[7,4,4],[7,5,6],[7,6,6]]},"displacements":1755,"full":{"union":286,"cells_by_owner_count":{"1":160,"2":96,"3":24,"4":6},"within_one_mask":{"1":40,"2":48,"3":18,"4":6},"thread_maxima":{"2":40,"3":18,"4":36,"5":18},"dimension_private":1.7739760316291209,"dimension_typical_owners":0.2634801339672048},"binary":{"union":176,"cells_by_owner_count":{"1":128,"2":48},"within_one_mask":{"1":64,"2":48},"thread_maxima":{"2":64,"4":48},"dimension_private":2.0,"dimension_typical_owners":0.14285714285714285},"line":{"1":[2,4],"2":[2],"3":[2,4,5],"5":[2,3]},"inverse":{"4":1,"2":2,"5":3,"3":5},"zooms":{"2345":{"words_checked":5460,"depths":{"222":"36","444":"162","222222":"6372","444444":"22752","44444444444444444444444444444444":"582097257437056962084","234523452345234523452345234523452345":"72570118134137972721840"},"first_48":"234522232425323334354243444552535455222223224225"},"24":{"words_checked":126,"depths":{"222":"10","444":"31","222222":"258","444444":"636","44444444444444444444444444444444":"266287972322","242424242424242424":"5767164"},"first_48":"242224424422222424224442242444244422222224224222"}}};
+// Orthographic projections of native grid cell centres, adapted from Parallax II.
+// No image textures. Each image is a fresh projection from three dimensions.
+const masks=DATA.masks;
+const cellkey=p=>p.join(''), owners=new Map;
+for(const k of '2345')for(const p of masks[k]){
+  const h=cellkey(p);owners.set(h,(owners.get(h)||'')+k)
+}
+masks.u=[...owners.keys()].sort().map(h=>Array.from(h,Number));
+masks.c=masks[2].filter(p=>owners.get(cellkey(p)).length===4);
+masks.p=masks[2].filter(p=>owners.get(cellkey(p)).length===1);
+masks.s=masks[2].filter(p=>!owners.get(cellkey(p)).includes('4'));
+const cache=new Map;
+function centers(word){
+  if(cache.has(word))return cache.get(word);
+  const v=[...word].map(ch=>masks[ch]);
+  const skip=word==='uuu'?16:word==='ssss'?12:1;
+  const N=Math.ceil(v.reduce((n,m)=>n*m.length,1)/skip);
+  const p=new Float32Array(3*N),base=8**word.length;
+  let k=0,serial=0;
+  function emit(x,y,z,d){
+    const V=v[d],end=d+1===v.length;
+    // For the two dense special layers only, vary the starting index per parent.
+    const start=end&&skip>1?Math.floor((((Math.imul(++serial,2654435761)>>>0)/4294967296))*skip):0;
+    for(let i=start;i<V.length;i+=end?skip:1){
+      const a=V[i],u=8*x+a[0],r=8*y+a[1],t=8*z+a[2];
+      if(end){
+        if(k>=p.length)break;
+        p[k++]=(u+.5)/base-.5;p[k++]=(r+.5)/base-.5;p[k++]=(t+.5)/base-.5
+      }else emit(u,r,t,d+1)
+    }
+  }
+  emit(0,0,0,0);
+  if(cache.size>=5)cache.delete(cache.keys().next().value);
+  cache.set(word,p.subarray(0,k));
+  return cache.get(word)
+}
+const palettes=[
+ [[0,0,0],[108,39,6],[225,105,32],[255,184,96],[255,236,186],[255,250,232]],
+ [[0,0,0],[7,56,79],[24,149,168],[99,222,219],[187,247,242],[235,254,255]],
+ [[0,0,0],[51,48,76],[128,132,170],[181,194,223],[221,230,251],[250,250,255]]
+].map(colors=>{
+  let pal=new Uint8Array(3*4096);
+  for(let i=0;i<4096;i++){
+    let f=5*(1-Math.exp(-Math.pow(i/410,.76))),j=Math.floor(f);
+    for(let c=0;c<3;c++)pal[3*i+c]=colors[j][c]+(f-j)*(colors[j+1][c]-colors[j][c])
+  }
+  return pal
+});
+function camera(cv,quick){
+  const w=$('left').clientWidth,h=$('left').clientHeight,px=quick?1:clamp(devicePixelRatio,1.9,2.4);
+  const W=Math.round(w*px),H=Math.round(h*px);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const ctx=cv.getContext('2d',{alpha:false});
+  let a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch);
+  if(axis==='X'){a=0;b=1;c=1;d=0}
+  if(axis==='Y'){a=1;b=0;c=1;d=0}
+  if(axis==='Z'){a=1;b=0;c=0;d=1}
+  let ox=0,oy=0,s=1;
+  function point(x,y,z){return [ox+s*(a*x+b*y),oy+s*(b*d*x-a*d*y-c*z)]}
+  // Shared framing, independent of shape and depth.
+  const pts=masks.u.map(v=>point(...v.map(x=>(x-3.5)/8)));
+  const [l,r,top,bot]=[0,1].flatMap(k=>[Math.min(...pts.map(p=>p[k])),Math.max(...pts.map(p=>p[k]))]);
+  s=Math.min(.98*W/(r-l+.16),.98*H/(bot-top+.16))*factor;
+  ox=W/2-s*(l+r)/2;oy=H/2-s*(top+bot)/2;
+  return {W,H,ox,oy,s,a,b,c,d,ctx,px,point}
+}
+function paint(cv,word,theme,mark,move,quick){
+  const {W,H,ox,oy,s,a,b,c,d,ctx,px,point}=camera(cv,quick);
+  const flat=!!axis,buf=flat?new Float64Array(W*H):new Float32Array(W*H);
+  function cloud(w,scale,offset,strength){
+    const p=centers(w),N=p.length/3;
+    const step=quick&&N>300000?5:1;
+    const gain0=strength*(w[0]==='c'?245:clamp(s*s/N*134*step,.4,900));
+    const size=s*scale,x0=a*size,x1=b*size,y0=b*d*size,y1=-a*d*size,y2=-c*size;
+    const [cx,cy]=point(...offset);
+    for(let i=0;i<p.length;i+=3*step){
+      const x=p[i],y=p[i+1],z=p[i+2],u=cx+x0*x+x1*y,v=cy+y0*x+y1*y+y2*z;
+      if(u<0||u>=W-1||v<0||v>=H-1)continue;
+      let gain=gain0*(flat?1:Math.max(.23,1.1+1.35*(b*c*x-a*c*y+d*z)));
+      const l=u|0,t=v|0,f=flat?Math.round((u-l)*1024)/1024:u-l,g=flat?Math.round((v-t)*1024)/1024:v-t,r=t*W+l;
+      buf[r]+=gain*(1-f)*(1-g);buf[r+1]+=gain*f*(1-g);
+      buf[r+W]+=gain*(1-f)*g;buf[r+W+1]+=gain*f*g
+    }
+  }
+  let scale=1,offset=[0,0,0];
+  if(move){
+    // Fly into the selected child. The parent and exact next refinement use
+    // the same 3D camera transform, so their common marked point stays aligned.
+    const v=atQ()?Array(3).fill(+word[0]):[2,2,Number(mark.z[0])];
+    const t=move.t,local=v.map(x=>(x-3.5)/8);
+    scale=8**t;
+    offset=local.map(x=>-x*(scale-1)*8/7);
+    if(t<1)cloud(word,scale,offset,(1-t*t)*scale**1.36);
+    if(t>0)cloud(move.word,scale/8,local.map((x,i)=>offset[i]+x*scale),Math.sqrt(t)*(scale/8)**1.65)
+  }else cloud(word,1,offset,1);
+  const img=ctx.createImageData(W,H),out=img.data,pal=palettes[flat?2:theme];
+  for(let i=0;i<buf.length;i++){
+    if(buf[i]<=0)continue;
+    const j=3*Math.min(4095,Math.round(buf[i]));
+    out[i*4]=pal[j]+9;out[i*4+1]=pal[j+1]+12;out[i*4+2]=pal[j+2]+18;out[i*4+3]=255
+  }
+  const temp=document.createElement('canvas');temp.width=W;temp.height=H;
+  temp.getContext('2d').putImageData(img,0,0);
+  ctx.fillStyle='#090c12';ctx.fillRect(0,0,W,H);ctx.drawImage(temp,0,0);
+  ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.28;
+  ctx.filter='blur('+Math.max(3,Math.round(px*4))+'px)';ctx.drawImage(temp,0,0);ctx.restore();
+  if(!mark||!guide||axis)return;
+  const map=(x,y,z)=>point(...[x,y,z].map((u,i)=>(u-.5)*scale+offset[i]));
+  const pt=z=>map(2/7,2/7,z);
+  ctx.save();ctx.lineCap='round';
+  function line(A,B){
+    ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);
+    ctx.strokeStyle='#03050abe';ctx.lineWidth=2.6*px;ctx.stroke();
+    ctx.setLineDash([3*px,4*px]);ctx.strokeStyle='#ffffffc0';ctx.lineWidth=1*px;ctx.stroke();ctx.setLineDash([])
+  }
+  function dot([x,y],hit){
+    ctx.save();ctx.translate(x,y);ctx.scale(px,px);
+    const r=W/px<270?4.8:6.5;
+    if(hit)ctx.rotate(Math.PI/4);
+    ctx.fillStyle='#071019';ctx.strokeStyle='#081016';ctx.beginPath();
+    if(hit)ctx.rect(-r*.82,-r*.82,1.64*r,1.64*r);else ctx.arc(0,0,r,0,2*Math.PI);
+    ctx.fill();ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle=hit?'#7ffef2':'white';ctx.lineWidth=1.8;ctx.stroke();
+    ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(0,0,.39*r,0,2*Math.PI);ctx.fill();ctx.restore()
+  }
+  if(atQ()){
+    const q=theme?octal(mark.w):2/7;
+    line(map(0,0,0),map(1,1,1));
+    dot(map(q,q,q),true);ctx.restore();return
+  }
+  line(pt(0),pt(1));
+  const P=pt(octal(mark.z));
+  if(theme===1&&!move){
+    const t=octal(mark.w),Q=map(t,t,t);
+    if(Math.hypot(P[0]-Q[0],P[1]-Q[1])>14*px)dot(Q,true);
+    else{
+      ctx.save();ctx.translate(...Q);ctx.rotate(Math.PI/4);ctx.lineWidth=1.6*px;
+      ctx.strokeStyle='#7ffef2';ctx.strokeRect(-10*px,-10*px,20*px,20*px);ctx.restore()
+    }
+  }
+  dot(P,false);ctx.restore()
+}
+
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+const set=(id,s)=>$(id).textContent=s,active=(el,v)=>el.setAttribute('aria-pressed',String(!!v));
+const clamp=(v,l,r)=>Math.min(r,Math.max(l,v));
+const repeat=(s,n)=>s.repeat(Math.ceil(n/s.length)).slice(0,n);
+const mapDigits=(s,f)=>Array.from(s,f).join('');
+const octal=s=>Array.from(s).reduceRight((x,k)=>(x+(+k))/8,0);
+const toZ=s=>mapDigits(s,k=>DATA.inverse[k]);
+const toCode=s=>mapDigits(s,k=>Math.max(...DATA.line[k]));
+function rational(s){
+  let a=BigInt('0o'+s),b=8n**BigInt(s.length)-1n;
+  let m=a,n=b;while(n)[m,n]=[n,m%n];
+  return String(a/m)+'/'+String(b/m)
+}
+// Random access to the concatenation of all words in shortlex order.
+// Index calculations are exact even for the 32-level requests.
+function sequence(n,m,alpha){
+  const b=BigInt(alpha.length);
+  let len=1n,pow=b,res='';
+  while(n>=len*pow){n-=len*pow;len++;pow*=b}
+  while(res.length<m){
+    let rank=n/len,skip=Number(n%len);
+    let block=rank.toString(Number(b)).padStart(Number(len),'0');
+    res+=mapDigits(block.slice(skip),j=>alpha[j]);
+    n+=len-BigInt(skip);
+    if(n===len*pow){n=0n;len++;pow*=b}
+  }
+  return res.slice(0,m)
+}
+function locate(s,alpha){
+  const b=BigInt(alpha.length);
+  let n=0n,r=0n;
+  for(let j=0;j<s.length;j++){
+    const idx=alpha.indexOf(s[j]);
+    if(idx<0)throw Error('Invalid target');
+    r=b*r+BigInt(idx);n+=BigInt(j)*b**BigInt(j)
+  }
+  return n+BigInt(s.length)*r
+}
+const home=[3*Math.PI/4,Math.asin(1/Math.sqrt(3))];
+let [yaw,pitch]=home,axis='',factor=1,guide=true,spin=false,run=false,drag=false;
+let mode='catalogue',sample='1',alpha='2345',depth=0n,goal='2',layer='p',phase=0;
+const atQ=()=>mode==='zoom'&&$('focus').value==='Q';
+let raf=0,last=0,move=null,runner=0;
+const layers={
+  p:['Private to Thread','pppp',40,'Among the four rules, 40 cells in Thread belong to Thread’s rule alone. Keep only these at every level. Away from grid boundaries, each remaining point singles out Thread by membership alone.','Every member has a set of unique points of this dimension, even a dust. Its natural mass is zero. The display includes boundary limits, which can have two addresses.'],
+  s:['Private with fixed shadows','ssss',64,'Restrict the search to shapes with all three of Thread’s axial shadows. This leaves rules 2 and 4. Exactly 64 cells in Thread exclude rule 4.','Here the unique points have dimension exactly two. Their fractal geometry does not imply a smooth surface. The display includes the grid boundary limits.'],
+  c:['Shared by everyone','cccccc',6,'Six cells belong to every rule. Repeating them gives the exact intersection of every member of the four-rule family, including Thread and Dust.','The points in this small set tell us nothing about which member they came from. Any sequence of the four rules can pass through each of them.'],
+  u:['The whole family','uuu',286,'Combine all cells that occur in any rule. The resulting 286 contractions make one connected, exactly self-similar spatial fractal containing the entire family.','An address in this union can always be assigned an admissible rule at each level. This proves equality with the union of all individual members. Zooming into this whole set by its grid reproduces itself.']
+};
+const names={'2':'Thread','3':'Reflected Dust','4':'Dust','5':'Reflected Thread'};
+function position(n=depth){
+  const w=mode==='zoom'?sequence(n,64,alpha):repeat(toCode(sample),64);
+  return {w,z:toZ(w)}
+}
+function draw(t){
+  raf=0;
+  // Browsers can briefly expose a zero-sized viewport while resizing.
+  // The ResizeObserver requests a new frame as soon as layout is available.
+  if(!$('left').clientWidth||!$('left').clientHeight)return;
+  if(spin){if(last)yaw+=Math.min(t-last,120)*.00039;last=t}
+  let travel=null;
+  if(move){
+    const k=clamp((t-move.start)/1050,0,1);
+    if(k>=1){depth++;move=null;info();schedule()}
+    else travel={t:k*k*(3-2*k)}
+  }
+  const quick=!!(drag||spin||travel);
+  const p=mode==='owners'?null:position();
+  paint($('left'),'222',0,p,travel?{...travel,word:'222'}:null,quick);
+  paint($('right'),p?p.w.slice(0,3):layers[layer][1],1,p,travel?{...travel,word:p.w.slice(1,4)}:null,quick);
+  if(spin||move)refresh()
+}
+function refresh(){if(!raf)raf=requestAnimationFrame(draw)}
+function animate(){
+  if(move)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){depth++;info();schedule();return}
+  move={start:performance.now()};refresh()
+}
+function schedule(){
+  clearTimeout(runner);
+  if(run)runner=setTimeout(animate,850)
+}
+function halt(){
+  run=false;move=null;clearTimeout(runner);set('auto','Play');active($('auto'),false);refresh()
+}
+const sectionDigits='1235';
+const section=Array.from({length:4096},(_,i)=>{
+  const s=mapDigits(i.toString(4).padStart(6,'0'),j=>sectionDigits[j]);
+  return [octal(s)/(1-8**-6),s]
+});
+function rail(){
+  const cv=$('rail'),w=cv.clientWidth,h=cv.clientHeight,px=2;
+  if(!w)return;
+  cv.width=w*px;cv.height=h*px;
+  const ctx=cv.getContext('2d');ctx.scale(px,px);
+  const pos=t=>10+(w-20)*(t-1/7)*7/4;
+  for(let i=0;i<4;i++){
+    const x=pos((+sectionDigits[i]+1/7)/8),r=pos((+sectionDigits[i]+5/7)/8);
+    ctx.fillStyle='#202931';ctx.fillRect(x,4,r-x,22);
+    ctx.fillStyle='#bfc8d5';ctx.font='13px Consolas,monospace';ctx.textAlign='center';
+    ctx.fillText(sectionDigits[i]+'…',(x+r)/2,48);
+    ctx.strokeStyle='#5e7180';ctx.beginPath();ctx.moveTo(x,29);ctx.lineTo(r,29);ctx.stroke()
+  }
+  ctx.fillStyle='#ffbf75';
+  for(const [t] of section)ctx.fillRect(pos(t)-.42,4,.84,22);
+  const x=pos(octal(repeat(sample,25)));
+  ctx.fillStyle='#fff';ctx.fillRect(x-1,0,2,33);
+  ctx.beginPath();ctx.arc(x,15,5,0,7);ctx.fill();ctx.strokeStyle='#10141b';ctx.lineWidth=2;ctx.stroke()
+}
+function pick(ev){
+  const rect=$('rail').getBoundingClientRect(),t=1/7+4/7*(ev.clientX-rect.left-10)/(rect.width-20);
+  const [val,s]=section.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b);
+  sample=[...s].every(x=>x===s[0])?s[0]:s;
+  $('sample').value=sample;info()
+}
+$('rail').onpointerdown=e=>{$('rail').setPointerCapture(e.pointerId);pick(e)};
+$('rail').onpointermove=e=>{if($('rail').hasPointerCapture(e.pointerId))pick(e)};
+$('address').onsubmit=e=>{e.preventDefault();sample=$('sample').value;info()};
+$('random').onclick=()=>{sample=Array.from({length:6},()=>sectionDigits[Math.random()*4|0]).join('');$('sample').value=sample;info()};
+function zoomText(p){
+  set('depth',depth.toLocaleString('en-US'));
+  $('back').disabled=depth===0n;
+  const compare=repeat(goal,p.w.length+phase).slice(phase);
+  let m=0;while(m<compare.length&&p.w[m]===compare[m])m++;
+  $('reveal').hidden=!m||m===compare.length;
+  $('reveal').onclick=()=>{halt();depth+=BigInt(m);phase=(phase+m)%goal.length;info()};
+  set('reveal','First difference · +'+m);
+  $('progress').innerHTML=Array.from(p.w.slice(0,16),(x,i)=>i<m?'<b>'+x+'</b>':'<span>'+x+'</span>').join('')+'…';
+  set('atPoint',atQ()?'On the right, t = 0.'+p.w.slice(0,10)+'…₈. Each zoom drops one digit. The remaining digits identify the whole new view.':'P now has z = 0.'+p.z.slice(0,10)+'…₈. Each step enlarges the grid cell containing the same original P.');
+  const target=names[goal]||('0.'+compare.slice(0,goal.length)+'…₈');
+  let bound='Their very first rules differ. The shapes are at least 1/28 of a cube width apart.';
+  if(m){
+    // Round the bound upwards with slack for floating-point roundoff.
+    const exact=Math.sqrt(3)/8**m,unit=10**(Math.floor(Math.log10(exact))-2);
+    const val=Math.ceil(exact/unit+1e-8)*unit;
+    const fmt=val>=.001?Number(val.toPrecision(3)).toString():val.toExponential(2).replace('e-',' × 10⁻').replace(/⁻(\d+)$/,(_,s)=>'⁻'+mapDigits(s,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]));
+    bound='The shapes differ by at most '+fmt+' cube widths in Hausdorff distance.'
+  }
+  set('result',target+' · '+(m===compare.length?'at least ':'')+m+' matching '+(m===1?'level':'levels')+'. '+bound)
+}
+function info(){
+  const cat=mode==='catalogue',deep=mode==='zoom',pts=mode==='owners';
+  all('[data-tab]').forEach(b=>{active(b,b.dataset.tab===mode);$(b.dataset.tab).hidden=b.dataset.tab!==mode});
+  $('enter').hidden=!cat;$('family').hidden=!deep;$('legend').hidden=pts||!!axis||!guide;$('guide').hidden=pts;
+  $('guide').disabled=!!axis;
+  $('pLabel').hidden=atQ();
+  set('qLabel',atQ()?'Q   Diagonal hit in each shape':'Q   Diagonal hit');
+  active($('guide'),guide&&!axis);active($('spin'),spin);
+  all('[data-axis]').forEach(b=>active(b,b.dataset.axis===axis));
+  set('aMetric','222222…');set('aCaption','Path connected · linked curves at every scale');
+  const p=position();
+  if(cat){
+    set('title','One line through Thread holds the family');
+    set('desc','Choose a height on the dotted line. The white point belongs to both shapes. Its height chooses the entire fractal on the right.');
+    const code=toCode(sample);
+    const constant=[...code].every(x=>x===code[0]);
+    set('bTitle',constant?names[code[0]]:/[34]/.test(code)?'Periodic dust':'Connected mixture');
+    set('bMetric',p.w.slice(0,6)+'…');
+    set('bCaption',(/[34]/.test(code)?'Cantor dust':'Path connected')+' · '+(/[35]/.test(code)?'same diffraction':'same diffraction and three shadows'));
+    set('heightWord','0.'+p.z.slice(0,12)+'…₈');set('hitWord','0.'+p.w.slice(0,12)+'…₈');
+    set('heightVal',rational(sample));set('hitVal',rational(code));rail()
+  }else if(deep){
+    set('title','How close can dust come to Thread?');
+    set('desc','The rules of this dust list every finite word in order of length. Zooms can approach any family member. At every finite depth the shape is still dust.');
+    set('bTitle','Universal dust');set('bMetric',p.w.slice(0,8)+'…');
+    set('bCaption',alpha==='24'?'Same diffraction and three shadows at every depth':'Same diffraction at every depth');
+    zoomText(p)
+  }else{
+    set('title','How much can one point tell us?');
+    set('desc','Some points belong to just one shape. Others lie in every shape in the family. Compare those sets with the original Thread.');
+    all('[data-layer]').forEach(b=>active(b,b.dataset.layer===layer));
+    const [title,w,n,why,what]=layers[layer];
+    set('bTitle',title);set('bMetric',n+' cells per level');
+    set('bCaption',({p:'Unique among four rules, apart from possible boundary points',s:'Unique among two rules, apart from possible boundary points',c:'Intersection of every member',u:'Union of every member'})[layer]);
+    set('dimension',(Math.log(n)/Math.log(8)).toFixed(6));
+    set('layerInfo',why);set('layerText',what)
+  }
+  const q=pts?layers[layer][1]:'222';
+  set('resolution',axis?'Unshaded '+axis+' projection · markers hidden · finite cell centres':(pts?'Levels 3 and '+q.length+(['s','u'].includes(layer)?' · sampled right view':''):'Three levels · 1,404,928 centres per shape')+' · depth shading');
+  refresh()
+}
+function show(tab){halt();mode=tab;axis='';guide=true;factor=1;info()}
+all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$('enter').onclick=()=>{show('zoom');$('zoom').scrollIntoView({block:'nearest'})};
+all('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;info()});
+all('[data-axis]').forEach(b=>b.onclick=()=>{axis=axis===b.dataset.axis?'':b.dataset.axis;spin=false;factor=1;info()});
+$('guide').onclick=()=>{guide=!guide;info()};
+$('spin').onclick=()=>{spin=!spin;last=0;axis='';info()};
+$('home').onclick=()=>{[yaw,pitch]=atQ()?[Math.PI/4,home[1]]:home;axis='';spin=false;factor=1;info()};
+function jump(code){
+  halt();goal=code;phase=0;$('goal').value=code;
+  const target=repeat(code,Number($('precision').value));
+  depth=locate(target,alpha);info()
+}
+for(let i=1;i<=32;i++)$('precision').add(new Option(i+' '+(i===1?'level':'levels'),i));
+$('precision').value='6';
+function constraints(){
+  $('goal').pattern='['+alpha+']+';$('goal').title='Use digits '+[...alpha].join(', ')+' only'
+}
+constraints();
+$('branch').onchange=()=>{halt();alpha=$('branch').value;constraints();goal='2';phase=0;$('goal').value=goal;depth=0n;info()};
+$('focus').onchange=()=>{
+  halt();axis='';spin=false;guide=true;factor=1;
+  [yaw,pitch]=atQ()?[Math.PI/4,home[1]]:home;info()
+};
+$('targetBar').onsubmit=e=>{e.preventDefault();jump($('goal').value)};
+$('thread').onclick=()=>jump('2');$('dust').onclick=()=>jump('4');
+$('next').onclick=()=>{if(!move){halt();animate()}};
+$('auto').onclick=()=>{if(run)halt();else{run=true;set('auto','Pause');active($('auto'),true);animate()}};
+$('back').onclick=()=>{halt();if(depth>0n)depth--;info()};
+$('start').onclick=()=>{halt();depth=0n;phase=0;info()};
+$('notes').onclick=()=>{halt();spin=false;info();$('proof').showModal()};
+$('close').onclick=()=>$('proof').close();
+for(const cv of [$('left'),$('right')]){
+  let x=0,y=0;
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=true;x=e.clientX;y=e.clientY;spin=false;axis='';info()};
+  cv.onpointermove=e=>{
+    if(!drag||!cv.hasPointerCapture(e.pointerId))return;
+    yaw+=(e.clientX-x)*.008;pitch=clamp(pitch+(e.clientY-y)*.008,-1.56,1.56);
+    x=e.clientX;y=e.clientY;refresh()
+  };
+  cv.onlostpointercapture=()=>{drag=false;refresh()};
+  cv.addEventListener('wheel',e=>{e.preventDefault();factor=clamp(factor*Math.exp(-e.deltaY*.0012),.6,4);refresh()},{passive:false})
+}
+$('save').onclick=()=>{
+  halt();spin=false;info();
+  requestAnimationFrame(()=>{
+    const a=$('left'),b=$('right'),out=document.createElement('canvas');
+    out.width=a.width+b.width;out.height=a.height+142;
+    const g=out.getContext('2d');g.fillStyle='#090c12';g.fillRect(0,0,out.width,out.height);
+    g.drawImage(a,0,68);g.drawImage(b,a.width,68);
+    g.textAlign='center';g.font='32px Georgia';
+    g.fillStyle='#ffbf75';g.fillText('Thread',a.width/2,48);
+    g.fillStyle='#7fe4df';g.fillText($('bTitle').textContent,a.width+b.width/2,48,b.width-14);
+    g.fillStyle='#bfcbd9';g.font='22px Consolas,monospace';
+    g.fillText('Parallax III   /   '+$('bMetric').textContent+(mode==='zoom'?'   /   depth '+depth:'')+(axis?'   /   '+axis+' projection':''),out.width/2,out.height-26,out.width-28);
+    const link=document.createElement('a');link.download='Parallax-III-'+mode+'.png';link.href=out.toDataURL();link.click()
+  })
+};
+new ResizeObserver(()=>{refresh();if(mode==='catalogue')rail()}).observe($('left').parentElement);
+window.addEventListener('resize',()=>{refresh();if(mode==='catalogue')rail()});
+info()
+
+</script>
+</body>
+</html>

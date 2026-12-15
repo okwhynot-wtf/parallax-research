@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.venv/
+node_modules/
+tmp/
+.env
+.env.*
+*.zip
+.DS_Store
+Thumbs.db

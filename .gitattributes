@@ -1,0 +1,5 @@
+# Preserve archive bytes and checksums across operating systems.
+* -text
+*.png binary
+*.pdf binary
+*.mp4 binary

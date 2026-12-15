@@ -1,0 +1,67 @@
+Python 3.14.0, NumPy 2.3.5, NetworkX 3.6.1
+
+> python verify.py
+19 added anchors, triangular prism with 6 junctions. 688 cells per mask.
+Equal plane histograms and all 473344 ordered displacement counts per colour.
+Distinct displacement vectors 120747 component dimension 1.7834526804908377
+Mask 0 711 contacts, rank 24. 8 rings, 4 prisms and 28 port cores checked.
+Mask 1 711 contacts, rank 24. 8 rings, 4 prisms and 28 port cores checked.
+Fixed link. x=19 square pierced at (19,21,14), opposite crossing outside.
+All ordinary seed families and prism formulae checked through 100 consecutive ones.
+Read all 254 nonempty messages through 7 bits from the computed prism sizes.
+Coordinate decoder read 10110100 from rational bounds spanning 228 levels.
+All 1422 two-address contacts passed a 16-digit interval decode.
+PASS. See Memory-Prism.pdf for the separate argument at infinite depth.
+
+> python cuts.py
+0 eigenvalues [np.complex128(104.78418061501034+0j), np.complex128(4.580970013596703+7.191661097461645j), np.complex128(4.580970013596703-7.191661097461645j), np.complex128(7.710337767272043+0j), np.complex128(2.4596520138113767+0j), np.complex128(-1.1161104232871584+0j), np.complex128(0.9999999999999981+0j), np.complex128(0.9999999999999961+0j)]
+['0', '1', '2', '3', '03', '4', '14', '0134', '01234']
+v [40  4 40  0 30 37 39 39  4]
+T [[20 19  3  3 21 18 31 19 18]
+ [ 4  5  0  0  4  0  5  0  0]
+ [18 18 20 19 31  3 19 21  3]
+ [ 0  0  0  1  1  0  0  0  0]
+ [ 4  4 17 17 20  9 11 21  9]
+ [ 1  1 20 20 20 17 16 31 16]
+ [15 15 18 18 27  6 19 20  6]
+ [18 18  6  6 20 15 27 19 15]
+ [ 0  0  0  0  0  4  4  5  5]]
+column sums [ 80  80  37  84 157 157 107  84 144 157  94  37  90 103  33  72 149 132
+  86 151 221 204 151 149 206 202 136  99 149 145  72]
+1 eigenvalues [np.complex128(117.34861507114286+0j), np.complex128(3.709481182548437+4.172029961336054j), np.complex128(3.709481182548437-4.172029961336054j), np.complex128(3.362255193877907+1.2763155585666472j), np.complex128(3.362255193877907-1.2763155585666472j), np.complex128(1.0000000000000009+0j), np.complex128(1+0j), np.complex128(0.9999999999999922+0j)]
+['0', '1', '2', '12', '3', '4', '34', '1234', '01234']
+v [34  4 34 36  0 31 45 45  4]
+T [[17 16  3 19  3 15 18 27 15]
+ [ 4  5  0  4  0  0  0  4  0]
+ [15 15 17 27 16  3 19 18  3]
+ [ 4  4 20 25 20 12 29 16 12]
+ [ 0  0  0  0  1  0  0  0  0]
+ [ 1  1 17 18 17 14 27 14 13]
+ [21 21  6 27  6 18 25 37 18]
+ [18 18 21 37 21  6 27 25  6]
+ [ 0  0  0  0  0  4  4  4  5]]
+column sums [ 80  80  37  84 157 157 107  84 144 157  94  37  90 103  33  72 149 132
+  86 151 221 204 151 149 206 202 136  99 149 145  72]
+
+> python threshold.py
+All 30 port-pair bounds, the product bounds and the spectral certificate passed.
+lambda in 117.34861507114 117.34861507115   alpha = 1.3006875769558632
+00: 473,344 vertices. 24,837 all-level port bridges. 31 counts match.
+01: 473,344 vertices. 27,531 all-level port bridges. 31 counts match.
+10: 473,344 vertices. 24,837 all-level port bridges. 31 counts match.
+11: 473,344 vertices. 27,531 all-level port bridges. 31 counts match.
+
+> python forgery.py
+Individual-edge tests: {'graphs': 24, 'deletions': 2304, 'false sizes': 238, 10: 20, 18: 22, 34: 34, 66: 58, 130: 104}
+genuine 10 junctions, 3 quadrilaterals.
+damaged 10 junctions, 2 quadrilaterals.
+No false marker passed the graph test.
+
+> python figures.py
+1 0.98817 0.98817 0.98817 0.98817
+2 0.977493 0.977706 0.977936 0.979974
+3 0.966789 0.967421 0.968096 0.973652
+50 0.675608 0.771091 0.834503 0.956044
+150 0.322893 0.689529 0.818418 0.956044
+300 0.034664 0.671149 0.818074 0.956044
+400 0.000687 0.66884 0.818072 0.956044
