@@ -14,8 +14,8 @@ for line in lines:
     paths.add(name)
     if not file.is_file() or sha256(file.read_bytes()).hexdigest() != digest:
         bad.append(name)
-if len(paths) != 155:
-    raise SystemExit(f"Expected 155 entries, found {len(paths)}")
+if len(paths) != 226:
+    raise SystemExit(f"Expected 226 entries, found {len(paths)}")
 if bad:
     raise SystemExit("Changed or missing research files\n" + "\n".join(bad))
 print(f"Verified SHA-256 for {len(paths)} research files.")

@@ -1,0 +1,10 @@
+Common signatures after 45 and 46 rounds: [1, 0]
+Distinct final signatures per mask: [555, 658]
+Mask 0: all 711 roots covered, farthest exit 17 horizontal steps.
+Mask 1: all 711 roots covered, farthest exit 17 horizontal steps.
+138,880 parser checks on valid suffixes, plus two delimiter tests.
+Starting level 1, bit 3, budget 8: undetermined (8 levels read)
+Starting level 1, bit 3, budget 80: 1 (20 levels read)
+Starting level 1, bit 3, budget 80: 0 (19 levels read)
+Starting level 16, bit 3, budget 80: 1 (16 levels read)
+Starting level 35, bit 2, budget 80: 0 (10 levels read)

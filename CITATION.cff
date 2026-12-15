@@ -5,14 +5,15 @@ type: software
 authors:
   - family-names: Scherf
     given-names: Matt
-version: "0.1.0"
 repository-code: "https://github.com/okwhynot-wtf/parallax-research"
 abstract: >-
   Research software and accompanying manuscripts on recursively generated
   spatial fractals with matching projections and diffraction. The archive
   includes geometric constructions, proofs in draft, finite graph checks,
   visualisations, and an investigation of when topological information
-  survives independent random deletion of contacts.
+  survives independent random deletion of contacts. Further studies examine
+  repair, local exchanges and reading a selected bit from the intact
+  exchange network.
 keywords:
   - fractals
   - topology

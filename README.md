@@ -1,7 +1,7 @@
 # Parallax
 
 **Spatial fractals, topological memory and random damage**  
-Private research archive · v0.1.0 · 15 December 2026
+Private research archive · Working studies after v0.1.0 · 15 December 2026
 
 Can two spatial fractals cast identical shadows in three directions, have identical diffraction intensities, and still differ in how their parts connect? The Parallax studies start with this question. The later papers ask how a connected piece can encode a construction word, and how much of that information survives damage.
 
@@ -12,8 +12,11 @@ Can two spatial fractals cast identical shadows in three directions, have identi
 1. [Watch the Memory Prism film](parallax-memory/Memory-Prism.mp4) or compare the [matching axial views](parallax-memory/Equal-shadows.png).
 2. [Memory Prism](parallax-memory/output/pdf/Memory-Prism.pdf) proposes a way to recover an infinite word from the abstract topology of an open patch in a coded family. The [editable paper](parallax-memory/Memory-Prism.md) links to the calculations.
 3. [The boundary of memory](parallax-boundary/output/pdf/Boundary.pdf) studies independent failures at the points where cells join. The [editable paper](parallax-boundary/Boundary.md) explains why counting junctions alone can give false positives.
+4. [The healing of memory](parallax-healing/README.md) studies independent channels that restore broken joins. [Watch the film](parallax-healing/Healing.mp4).
+5. [Neighbours and the cost of repair](parallax-cooperation/README.md) studies cooperative repair at fixed resources per join. [Watch an exchange](parallax-cooperation/Cooperation.mp4) or see [the four-neighbour rule](parallax-cooperation/Triangle.png).
+6. [Asking for one bit](parallax-query/README.md) demonstrates a read-only query from any site of the intact four-neighbour exchange graph. The reader can return an undetermined answer on a limited budget.
 
-This snapshot ends with the random damage study. The papers are working drafts. The programs verify finite calculations. The arguments about infinite spaces and historical priority require separate review. The work was developed with AI assistance, including mathematical exploration, drafting, programming and visualisation.
+The papers are working drafts. The programs verify finite calculations. The arguments about infinite spaces and historical priority require separate review. The work was developed with AI assistance, including mathematical exploration, drafting, programming and visualisation.
 
 ## Earlier studies
 
@@ -28,11 +31,11 @@ This snapshot ends with the random damage study. The papers are working drafts. 
 | [Component addresses](parallax-links/Memory.md) | What does the surrounding space remember? |
 | [Isolated components](parallax-alone/Alone.md) | What can be forgotten when a component is studied alone? |
 
-The historical “II” paper is the diagonal study. The later “Parallax 2” papers are in `parallax-memory` and `parallax-boundary`. The ten directories preserve the files from the corresponding research packages, including their local reference copies.
+The historical “II” paper is the diagonal study. The later “Parallax 2” series begins with Memory Prism. The study folders preserve the companion files, including local reference copies.
 
 ## Reproduce the main checks
 
-Use Python with NumPy and NetworkX and keep assertions enabled. For the environment used to record the latest results, see [the run log](parallax-boundary/results.txt). The commands below rewrite generated certificates in their own study directories. Use a fresh checkout to compare the results with the snapshot.
+Use Python with NumPy, SciPy and NetworkX and keep assertions enabled. See the [cooperation run log](parallax-cooperation/results.txt) for tested versions. Some commands below rewrite certificates and data in their own study directories. Run the archive check before regenerating outputs.
 
 ```sh
 cd parallax-memory
@@ -45,12 +48,25 @@ python verify.py
 python cuts.py
 python threshold.py
 python forgery.py
+
+cd ../parallax-healing
+python healing.py
+
+cd ../parallax-cooperation
+python cooperation.py
+python incidence.py
+python four.py
+python closed.py
+python experiment.py
+
+cd ../parallax-query
+python demonstrate.py --check
 ```
 
 The [Memory Prism notes](parallax-memory/Read-me.txt) and [damage study notes](parallax-boundary/Read-me.txt) cover optional rendering and paper builds. The earlier standalone HTML files open locally. Some optional media and browser tests use additional dependencies.
 
 ## Archive and citation
 
-The Git tag `v0.1.0` identifies this snapshot. [CITATION.cff](CITATION.cff) supplies provisional citation metadata. [SHA256SUMS](SHA256SUMS) records the 155 research files with paths relative to the repository root. Run `python check_archive.py` at the root to verify them before regenerating outputs.
+The Git tag `v0.1.0` preserves the original snapshot through The boundary of memory. Cite later working studies by commit until a new release is made. [CITATION.cff](CITATION.cff) supplies provisional citation metadata. [SHA256SUMS](SHA256SUMS) records the 226 research files with paths relative to the repository root. Run `python check_archive.py` at the root to verify them before regenerating outputs.
 
 This is a private snapshot with no assigned DOI. Before a deposit, confirm the creator list, attribution for contributed material, access conditions and licensing. No licence for redistribution has been selected here. A versioned ZIP can be deposited separately using [Zenodo's upload form](https://help.zenodo.org/docs/deposit/create-new-upload/). Keep the tag as the record of this version.

@@ -1,0 +1,114 @@
+COOPERATION / finite checks and replay
+Python 3.14.0
+numpy 2.3.5
+networkx 3.6.1
+scipy 1.16.3
+cv2 5.0.0
+reportlab 4.4.10
+imageio_ffmpeg 0.6.0
+PIL 12.0.0
+pypdf 6.14.2
+
+> python reference/verify.py
+19 added anchors, triangular prism with 6 junctions. 688 cells per mask.
+Equal plane histograms and all 473344 ordered displacement counts per colour.
+Distinct displacement vectors 120747 component dimension 1.7834526804908377
+Mask 0 711 contacts, rank 24. 8 rings, 4 prisms and 28 port cores checked.
+Mask 1 711 contacts, rank 24. 8 rings, 4 prisms and 28 port cores checked.
+Fixed link. x=19 square pierced at (19,21,14), opposite crossing outside.
+All ordinary seed families and prism formulae checked through 100 consecutive ones.
+Read all 254 nonempty messages through 7 bits from the computed prism sizes.
+Coordinate decoder read 10110100 from rational bounds spanning 228 levels.
+All 1422 two-address contacts passed a 16-digit interval decode.
+PASS. See Memory-Prism.pdf for the separate argument at infinite depth.
+
+> python reference/threshold.py
+All 30 port-pair bounds, the product bounds and the spectral certificate passed.
+lambda in 117.34861507114 117.34861507115   alpha = 1.3006875769558632
+00: 473,344 vertices. 24,837 all-level port bridges. 31 counts match.
+01: 473,344 vertices. 27,531 all-level port bridges. 31 counts match.
+10: 473,344 vertices. 24,837 all-level port bridges. 31 counts match.
+11: 473,344 vertices. 27,531 all-level port bridges. 31 counts match.
+
+> python cooperation.py
+Labels 00: 1664 vertical links, degree upper counts {3: 6, 4: 323, 5: 296, 6: 69, 7: 17}.
+Labels 01: 1664 vertical links, degree upper counts {3: 6, 4: 323, 5: 296, 6: 69, 7: 17}.
+Labels 10: 1664 vertical links, degree upper counts {3: 6, 4: 323, 5: 296, 6: 69, 7: 17}.
+Labels 11: 1664 vertical links, degree upper counts {3: 6, 4: 323, 5: 296, 6: 69, 7: 17}.
+Mask 0 has 495 bridges, 48 directed repairs of a lone bridge loss.
+Selected join 326 takes the working state of join 325 to reconnect 452 and 236.
+Mask 1 has 495 bridges, 48 directed repairs of a lone bridge loss.
+Selected join 680 takes the working state of join 679 to reconnect 452 and 236.
+Separation band 0 ratio range 1 5.8963106968408505
+Separation band 1 ratio range 6.614305453899433 229.95611717679316
+Separation band 2 ratio range 257.95791270207786 8968.288569894934
+All 30 port distances and three noisy ratio bands certified.
+Induced graph 10 sites 13 exchange links.
+26624 directed transitions tested with exact rational detailed balance.
+lambda in 117.34861507114 117.34861507115   critical growth 5.862872770870673
+Critical finer-to-coarser assignment probability 0.9915503869698953
+a = 137.6   odds prefactor z = 0.041666666666666664
+7-neighbour incident attempt limit per join = 1.
+1 log10 expected newly broken x-pivotal joins: 0.67761 0.67761
+2 log10 expected newly broken x-pivotal joins: 0.57771 0.65686
+20 log10 expected newly broken x-pivotal joins: -0.97116 0.53328
+100 log10 expected newly broken x-pivotal joins: -7.21547 0.62347
+400 log10 expected newly broken x-pivotal joins: -29.67995 1.91337
+1200 log10 expected newly broken x-pivotal joins: -88.09031 6.84801
+
+> python incidence.py
+Cap 4, labels 00, 162 links to 133 distinct child blocks.
+Cap 4, labels 01, 162 links to 133 distinct child blocks.
+Cap 4, labels 10, 162 links to 133 distinct child blocks.
+Cap 4, labels 11, 162 links to 133 distinct child blocks.
+22,752 local incidence decisions correct at cap 4.
+Cap 5, labels 00, 200 links to 155 distinct child blocks.
+Cap 5, labels 01, 200 links to 155 distinct child blocks.
+Cap 5, labels 10, 200 links to 155 distinct child blocks.
+Cap 5, labels 11, 200 links to 155 distinct child blocks.
+22,752 local incidence decisions correct at cap 5.
+lambda < 127 < 133 < 137.6 < 155. All tests passed.
+
+> python four.py
+95,274 shuffled sites, 162 detected interlevel links, 21,546 inactive boundary links.
+Initial counts 29 29
+Replayed 16,651 swaps with 58 gaps in 1000 time units. {(1, 1): 8112, (1, 2): 12, (2, 1): 12, (2, 2): 8515}
+
+> python closed.py
+Growth 5 target 0.005594405594405594
+   1 5 0.0070323488
+   2 25 0.0058331119
+   3 125 0.0056405712
+   4 625 0.0056035781
+   5 3125 0.0055962377
+   6 15625 0.0055947719
+Growth 6 target 0.006983240223463687
+   1 6 0.0084388186
+   2 36 0.0071902601
+   3 216 0.0070169134
+   4 1296 0.00698883
+   5 7776 0.0069841712
+   6 46656 0.0069833954
+
+> python experiment.py
+489,879 join sites, 570,778 exchange pairs.
+Expected missing at levels 1 and 2 28.44 148.08015983532118
+Initial sample counts 31 150
+Fixed number of vacancies 181 time average at level one 32.51191512531901
+Time units 500.0 exchanges 15001 by level {(1, 1): 2671, (1, 2): 34, (2, 1): 38, (2, 2): 12258}
+Final counts 35 146
+Verified every exchange, first-level missing range 29 36
+
+Both initial gap sets and both event logs matched the saved files byte for byte.
+Frame 0 mean RGB error vs replay 0.927
+Frame 131 mean RGB error vs replay 0.936
+Frame 138 mean RGB error vs replay 0.894
+Frame 201 mean RGB error vs replay 0.881
+Frame 287 mean RGB error vs replay 0.851
+Frame 288 mean RGB error vs replay 0.834
+Frame 376 mean RGB error vs replay 0.762
+Frame 528 mean RGB error vs replay 0.783
+Frame 719 mean RGB error vs replay 0.854
+All 720 frames decoded at 1600 x 1000, 24 fps, 30 seconds.
+18 PDF pages and bookmarks checked.
+The finite checks do not independently establish the infinite arguments.
